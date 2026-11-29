@@ -353,11 +353,31 @@ Pèse adulte - 1"
 
 <style>
 .accueil {max-width:1200px;margin:18px auto;padding:0 var(--gut)}
-.accueil-intro {background:#eaf2fc;border:1px solid #d3e2f4;border-radius:20px;padding:clamp(16px,4vw,32px);color:#16395f}
-.accueil h1 {font-size:clamp(22px,4vw,38px);line-height:1.15;margin:0 0 8px}
+.accueil-intro {display:grid;grid-template-columns:1fr .85fr;align-items:center;gap:clamp(18px,4vw,48px);overflow:hidden;background:#102f50;border-radius:22px;padding:clamp(20px,4vw,42px);color:#fff}
+.accueil h1 {font-family:'Sora',sans-serif;font-size:clamp(28px,4.4vw,51px);line-height:1.1;letter-spacing:-.035em;margin:0 0 12px}
 .accueil p {margin:8px 0 12px;line-height:1.5}
-.accueil-actions,.accueil-besoins {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.accueil-actions {margin:14px 0}
+.accueil-intro p {color:#e2edf8}
+.accueil-photo {display:block;width:100%;aspect-ratio:16/8;object-fit:cover;border-radius:14px;background:#234568}
+.accueil-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.accueil-intro .accueil-actions {margin-bottom:0}
+.accueil-intro .accueil-btn-principal {background:#ffae4a;color:#1a2535;border-color:#ffae4a}
+.accueil-besoins {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.accueil-carte {display:grid;grid-template-rows:auto 1fr;overflow:hidden;border:1px solid #c8daed;border-radius:14px;background:#fff;color:#16395f;text-align:left;text-decoration:none;font:inherit;cursor:pointer;padding:0;min-width:0}
+.accueil-carte img {display:block;width:100%;height:112px;object-fit:cover;background:#eaf2fc}
+.accueil-carte span {display:flex;align-items:center;justify-content:space-between;gap:4px;padding:12px;font-size:.9rem;font-weight:700}
+.accueil-carte:hover {border-color:#3976ae;box-shadow:0 5px 14px rgba(16,47,80,.11)}
+.accueil-carte:focus-visible {outline:3px solid #b85600;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+  .accueil-carte {transition:transform .18s ease,box-shadow .18s ease}
+  @media(hover:hover){.accueil-carte:hover {transform:translateY(-3px)}}
+}
+@media(max-width:599px){
+  .accueil-intro {grid-template-columns:1fr;gap:14px;padding:18px}
+  .accueil-photo {aspect-ratio:16/6}
+  .accueil-besoins {gap:6px}
+  .accueil-carte img {height:66px}
+  .accueil-carte span {font-size:.74rem;padding:7px;align-items:start}
+}
 .accueil-btn {display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px;border:1px solid #b6cce5;border-radius:10px;background:#fff;color:#16395f;font:inherit;font-size:.88rem;font-weight:700;text-decoration:none;cursor:pointer}
 .accueil-btn-principal {background:#174b83;color:#fff;border-color:#174b83}
 .accueil-btn:focus-visible,.accueil summary:focus-visible {outline:3px solid #b85600;outline-offset:3px}
@@ -412,19 +432,30 @@ body.panier-vide .cart-bar {display:none}
 
 <section class="accueil" aria-labelledby="titre-accueil">
   <div class="accueil-intro">
-    <h1 id="titre-accueil">Trouvez le matériel qu’il vous faut à Bamako</h1>
-    <p>Équipez votre cabinet, préparez vos stages ou réapprovisionnez votre établissement.</p>
-    <div class="accueil-actions">
-      <a class="accueil-btn accueil-btn-principal" href="#cats">Voir le catalogue</a>
-      <button class="accueil-btn" type="button" onclick="ouvrirDevis()">Demander un devis</button>
+    <div>
+      <h1 id="titre-accueil">Du premier tensiomètre au cabinet complet.</h1>
+      <p>Matériel médical à Bamako pour les étudiants, cabinets et laboratoires.</p>
+      <div class="accueil-actions">
+        <a class="accueil-btn accueil-btn-principal" href="#cats">Voir le catalogue</a>
+        <a class="accueil-btn" href="#projet-cabinet" onclick="document.getElementById('projet-cabinet').open=true">Équiper mon cabinet</a>
+      </div>
     </div>
-    <h2>Que cherchez-vous ?</h2>
-    <div class="accueil-besoins">
-      <a class="accueil-btn" href="#projet-cabinet" onclick="document.getElementById('projet-cabinet').open=true">Équiper un cabinet</a>
-      <button class="accueil-btn" type="button" onclick="ouvrirSelection('etu')">Choisir un kit étudiant</button>
-      <button class="accueil-btn" type="button" onclick="ouvrirSelection('labo')">Acheter pour un laboratoire</button>
-      <button class="accueil-btn" type="button" onclick="ouvrirDevis()">Envoyer une liste</button>
-    </div>
+    <img class="accueil-photo" src="images/lit-hospitalisation-local.webp" alt="Lit d’hospitalisation de fabrication locale">
+  </div>
+  <h2>Que cherchez-vous ?</h2>
+  <div class="accueil-besoins">
+    <a class="accueil-carte" href="#projet-cabinet" onclick="document.getElementById('projet-cabinet').open=true">
+      <img src="images/doppler-foetal.jpg" alt="" decoding="async">
+      <span>Équiper un cabinet <b aria-hidden="true">→</b></span>
+    </a>
+    <button class="accueil-carte" type="button" onclick="ouvrirSelection('etu')">
+      <img src="images/stethoscope.jpg" alt="" decoding="async">
+      <span>Préparer mes stages <b aria-hidden="true">→</b></span>
+    </button>
+    <button class="accueil-carte" type="button" onclick="ouvrirSelection('labo')">
+      <img src="images/centrifugeuse.jpg" alt="" decoding="async">
+      <span>Approvisionner un labo <b aria-hidden="true">→</b></span>
+    </button>
   </div>
   <section class="conseil-cabinet" aria-labelledby="titre-conseil-cabinet">
     <h2 id="titre-conseil-cabinet">Vous cherchez un local pour votre cabinet ?</h2>
