@@ -372,6 +372,10 @@ Pèse adulte - 1"
 #cats {scroll-margin-top:130px}
 body.arrivee-kit .accueil,body.arrivee-produit .accueil,body.arrivee-produit .promos {display:none}
 body.panier-vide .cart-bar {display:none}
+.conseil-cabinet {margin-top:12px;padding:16px;background:#fff;border:1px solid var(--border);border-radius:16px;color:#16395f}
+.conseil-cabinet h2 {margin-top:0}
+.conseil-cabinet video {display:block;width:min(100%,360px);height:auto;aspect-ratio:9/16;margin:12px auto;background:#eef3f9;border-radius:12px}
+.conseil-cabinet .accueil-actions {margin-bottom:0}
 @media(max-width:599px){.accueil{margin:12px auto}}
 </style>
 
@@ -422,6 +426,21 @@ body.panier-vide .cart-bar {display:none}
       <button class="accueil-btn" type="button" onclick="ouvrirDevis()">Envoyer une liste</button>
     </div>
   </div>
+  <section class="conseil-cabinet" aria-labelledby="titre-conseil-cabinet">
+    <h2 id="titre-conseil-cabinet">Vous cherchez un local pour votre cabinet ?</h2>
+    <p>Avant de louer, vérifiez notamment l’accès à l’eau et l’intimité des patientes.</p>
+    <details class="accueil-projet">
+      <summary>Regarder la vidéo · 34 s</summary>
+      <video controls playsinline preload="none" width="360" height="640" poster="videos/choisir-son-local.webp" aria-label="Choisir son local pour un cabinet de sage-femme">
+        <source src="videos/choisir-son-local.mp4" type="video/mp4">
+        <a href="videos/choisir-son-local.mp4">Ouvrir la vidéo</a>
+      </video>
+    </details>
+    <div class="accueil-actions">
+      <a class="accueil-btn accueil-btn-principal" href="https://smedicalis.lovable.app/">Voir le guide complet</a>
+      <a class="accueil-btn" href="#projet-cabinet" onclick="document.getElementById('projet-cabinet').open=true">Estimer mon matériel</a>
+    </div>
+  </section>
   <details class="accueil-projet" id="projet-cabinet">
     <summary>Préparer un cabinet de sage-femme</summary>
     <p>Choisissez une liste de départ, puis ajustez les quantités. Mettez 0 pour retirer un article.</p>
