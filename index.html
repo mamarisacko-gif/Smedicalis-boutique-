@@ -351,64 +351,28 @@ Pèse adulte - 1"
   </div>
 </div>
 
-<!-- POPUP BIENVENUE -->
-<div id="welcome-overlay" style="position:fixed;inset:0;background:rgba(10,25,60,.7);z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px);">
-  <div style="background:#fff;border-radius:24px;padding:28px 22px 24px;max-width:360px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:popIn .4s cubic-bezier(.34,1.56,.64,1);">
-    <div style="font-size:42px;margin-bottom:8px;">🏥</div>
-    <div style="font-size:20px;font-weight:800;color:#1B4D89;margin-bottom:4px;">Bienvenue sur Smedicalis</div>
-    <div style="font-size:13px;color:#6B7C93;margin-bottom:20px;">N°1 du matériel médical à Bamako</div>
-    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:22px;">
-      <div style="background:#EAF7EE;border-radius:12px;padding:11px 14px;display:flex;align-items:center;gap:10px;">
-        <span style="font-size:22px;">🚚</span>
-        <div style="text-align:left;">
-          <div style="font-weight:700;font-size:13px;color:#16A34A;">Livraison Bamako & toutes régions</div>
-          <div style="font-size:11px;color:#6B7C93;">Bamako jusqu'à 18h · Régions via transport</div>
-        </div>
-      </div>
-      <div style="background:#EAF1FA;border-radius:12px;padding:11px 14px;display:flex;align-items:center;gap:10px;">
-        <span style="font-size:22px;">💵</span>
-        <div style="text-align:left;">
-          <div style="font-weight:700;font-size:13px;color:#1B4D89;">Paiement à la livraison</div>
-          <div style="font-size:11px;color:#6B7C93;">Payez uniquement à la réception</div>
-        </div>
-      </div>
-      <div style="background:#FFF7ED;border-radius:12px;padding:11px 14px;display:flex;align-items:center;gap:10px;">
-        <span style="font-size:22px;">✅</span>
-        <div style="text-align:left;">
-          <div style="font-weight:700;font-size:13px;color:#E0740C;">Matériel garanti & certifié</div>
-          <div style="font-size:11px;color:#6B7C93;">Qualité professionnelle</div>
-        </div>
-      </div>
-    </div>
-    <button onclick="fermerBienvenue()" 
-      style="width:100%;background:linear-gradient(135deg,#F5871F,#E0740C);color:#fff;border:none;border-radius:14px;padding:15px;font-size:16px;font-weight:800;cursor:pointer;letter-spacing:.3px;">
-      🛒 Voir le catalogue
-    </button>
-    <div style="font-size:11px;color:#aaa;margin-top:12px;">Plus de <span class="nb-prod">180</span> produits disponibles</div>
-  </div>
-</div>
-
-<!-- BANDEAU DÉFILANT -->
-<div style="background:linear-gradient(90deg,#16A34A,#128C3A);color:#fff;padding:8px 0;overflow:hidden;position:relative;z-index:40;">
-  <div id="ticker" style="display:flex;gap:0;white-space:nowrap;animation:ticker 22s linear infinite;">
-    <span style="padding:0 30px;font-size:12px;font-weight:600;">🚚 Livraison Bamako jusqu'à 18h</span>
-    <span style="padding:0 30px;font-size:12px;font-weight:600;">🌍 Livraison dans toutes les régions du Mali</span>
-    <span style="padding:0 30px;font-size:12px;font-weight:600;">💵 Paiement à la livraison</span>
-    <span style="padding:0 30px;font-size:12px;font-weight:600;">📞 Appelez le 91 12 48 92</span>
-    <span style="padding:0 30px;font-size:12px;font-weight:600;">✅ Matériel certifié & garanti</span>
-    <span style="padding:0 30px;font-size:12px;font-weight:600;">🏥 +<span class="nb-prod">180</span> produits médicaux</span>
-    <span style="padding:0 30px;font-size:12px;font-weight:600;">🚚 Livraison Bamako jusqu'à 18h</span>
-    <span style="padding:0 30px;font-size:12px;font-weight:600;">🌍 Livraison dans toutes les régions du Mali</span>
-    <span style="padding:0 30px;font-size:12px;font-weight:600;">💵 Paiement à la livraison</span>
-    <span style="padding:0 30px;font-size:12px;font-weight:600;">📞 Appelez le 91 12 48 92</span>
-    <span style="padding:0 30px;font-size:12px;font-weight:600;">✅ Matériel certifié & garanti</span>
-  </div>
-</div>
-
 <style>
-@keyframes popIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
-@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@keyframes ticker3{from{transform:translateX(0)}to{transform:translateX(-33.3333%)}}
+.accueil {max-width:1200px;margin:18px auto;padding:0 var(--gut)}
+.accueil-intro {background:#eaf2fc;border:1px solid #d3e2f4;border-radius:20px;padding:clamp(16px,4vw,32px);color:#16395f}
+.accueil h1 {font-size:clamp(22px,4vw,38px);line-height:1.15;margin:0 0 8px}
+.accueil p {margin:8px 0 12px;line-height:1.5}
+.accueil-actions,.accueil-besoins {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.accueil-actions {margin:14px 0}
+.accueil-btn {display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px;border:1px solid #b6cce5;border-radius:10px;background:#fff;color:#16395f;font:inherit;font-size:.88rem;font-weight:700;text-decoration:none;cursor:pointer}
+.accueil-btn-principal {background:#174b83;color:#fff;border-color:#174b83}
+.accueil-btn:focus-visible,.accueil summary:focus-visible {outline:3px solid #b85600;outline-offset:3px}
+.accueil h2 {font-size:1.12rem;margin:16px 0 8px}
+.accueil-projet {margin-top:12px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px}
+.accueil-projet summary {cursor:pointer;font-weight:700;color:#174b83}
+.accueil-projet label {display:block;margin:8px 0}
+.accueil-projet select,.accueil-projet input {font:inherit;padding:8px;border:1px solid #b6cce5;border-radius:8px;max-width:100%}
+.accueil-projet input[type=number] {width:4.5rem}
+.accueil-ligne {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.accueil-ligne span {min-width:0;overflow-wrap:anywhere}
+#cats {scroll-margin-top:130px}
+body.arrivee-kit .accueil,body.arrivee-produit .accueil,body.arrivee-produit .promos {display:none}
+body.panier-vide .cart-bar {display:none}
+@media(max-width:599px){.accueil{margin:12px auto}}
 </style>
 
 <div class="hdr">
@@ -441,6 +405,39 @@ Pèse adulte - 1"
   <div><b>✅</b>Matériel garanti</div>
   <div><b>💵</b>Paiement livraison</div>
 </div>
+
+<section class="accueil" aria-labelledby="titre-accueil">
+  <div class="accueil-intro">
+    <h1 id="titre-accueil">Trouvez le matériel qu’il vous faut à Bamako</h1>
+    <p>Équipez votre cabinet, préparez vos stages ou réapprovisionnez votre établissement.</p>
+    <div class="accueil-actions">
+      <a class="accueil-btn accueil-btn-principal" href="#cats">Voir le catalogue</a>
+      <button class="accueil-btn" type="button" onclick="ouvrirDevis()">Demander un devis</button>
+    </div>
+    <h2>Que cherchez-vous ?</h2>
+    <div class="accueil-besoins">
+      <a class="accueil-btn" href="#projet-cabinet" onclick="document.getElementById('projet-cabinet').open=true">Équiper un cabinet</a>
+      <button class="accueil-btn" type="button" onclick="ouvrirSelection('etu')">Choisir un kit étudiant</button>
+      <button class="accueil-btn" type="button" onclick="ouvrirSelection('labo')">Acheter pour un laboratoire</button>
+      <button class="accueil-btn" type="button" onclick="ouvrirDevis()">Envoyer une liste</button>
+    </div>
+  </div>
+  <details class="accueil-projet" id="projet-cabinet">
+    <summary>Préparer un cabinet de sage-femme</summary>
+    <p>Choisissez une liste de départ, puis ajustez les quantités. Mettez 0 pour retirer un article.</p>
+    <label for="projet-kit">Votre projet</label>
+    <select id="projet-kit">
+      <option value="kit-sf-prenatal">Consultation prénatale</option>
+      <option value="kit-sf-cabinet">Consultation et accouchement</option>
+    </select>
+    <div id="projet-articles"></div>
+    <p aria-live="polite"><strong id="projet-total"></strong> · Livraison sur confirmation</p>
+    <label for="projet-lieu">Quartier ou ville de livraison</label>
+    <input id="projet-lieu" type="text" maxlength="90" placeholder="Ex. Sogoniko ou Bougouni">
+    <p><button class="accueil-btn accueil-btn-principal" id="projet-envoyer" type="button">Envoyer mon projet sur WhatsApp</button></p>
+    <button class="accueil-btn" type="button" onclick="ouvrirSelection('sagefemme')">Voir les kits sage-femme</button>
+  </details>
+</section>
 
 <!-- KITS + S EXPRESS MEDICAL -->
 <div class="promos">
@@ -961,7 +958,7 @@ function chercher(cat){
   const mots = searchTerm ? searchTerm.split(' ').filter(Boolean) : [];
   return PRODUITS.filter(p=>{
     if(cat!=='Tous' && p.cat!==cat) return false;
-    return mots.every(m=>p._q.includes(m));
+    return mots.every(m=>(m==='oxymetre'||m==='saturometre') ? /oxymetre|saturometre/.test(p._q) : p._q.includes(m));
   });
 }
 function filtered(){
@@ -1114,6 +1111,8 @@ function shareKit(id){
 }
 
 function updateCartBar(){
+  document.body.classList.toggle('panier-vide', !Object.values(cart).some(q=>q>0));
+  ajusterEspaceBas();
   const ids = Object.keys(cart);
   const nbArticles = ids.reduce((s,id)=>s+cart[id],0);
   const total = ids.reduce((s,id)=>s + (article(id).prix * cart[id]),0);
@@ -1179,21 +1178,16 @@ function champManquant(id, msg){
 let toastT;
 function showToast(txt){ const t=document.getElementById('toast'); t.textContent=txt; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),1800); }
 
-function onSearch(v){ searchTerm=dvNorm(v); document.getElementById('search-clear').classList.toggle('show',v.length>0); renderGrid(); }
+function normaliserRecherche(v){
+  return dvNorm(v)
+    .replace(/\bappareil (?:de|pour la) tension\b/g,'tensiometre')
+    .replace(/\blit d hopital\b/g,'lit hospitalisation');
+}
+function onSearch(v){ searchTerm=normaliserRecherche(v); document.getElementById('search-clear').classList.toggle('show',v.length>0); renderGrid(); }
 function clearSearch(){ document.getElementById('search').value=''; searchTerm=''; document.getElementById('search-clear').classList.remove('show'); renderGrid(); }
 
 // ─── Démarrage ───
 document.querySelectorAll('.pc-etu').forEach(e=>{ e.textContent = pct(REMISE_ETUDIANT); });
-// Bandeau défilant : contenu répété pour remplir aussi les grands écrans, sans saut à la boucle
-(function(){
-  const t = document.getElementById('ticker'); if(!t) return;
-  const base = [...t.children].slice(0,6).map(s=>s.outerHTML).join('');
-  t.innerHTML = base.repeat(6);
-  t.style.width = 'max-content';
-  t.style.animation = 'ticker3 40s linear infinite';
-})();
-document.querySelectorAll('.nb-prod').forEach(e=>{ e.textContent = Math.floor(PRODUITS.length/10)*10; });
-
 // Coordonnées du client mémorisées
 (function(){
   const c = lsGet('smed_cli', null);
@@ -1202,12 +1196,10 @@ document.querySelectorAll('.nb-prod').forEach(e=>{ e.textContent = Math.floor(PR
 })();
 
 // Lien partagé "?p=12" → ouvre directement le produit ; "?q=tensio" → lance une recherche
-let lienDirect = false;
 (function(){
   let prm; try{ prm = new URLSearchParams(location.search); }catch(e){ return; }
   const kit = KIT_PAR_ID.get(prm.get('kit')||'');
   if(kit){ // lien partagé "?kit=kit-etu-essentiel" → ouvre la vue des kits concernée
-    lienDirect = true;
     activeCat = kit.public==='etudiant' ? V_ETU : V_PRO;
     kitCible = kit;
     document.body.classList.add('arrivee-kit');
@@ -1217,25 +1209,80 @@ let lienDirect = false;
   const p = prm.has('p') ? PROD_PAR_ID.get(Number(prm.get('p'))) : null;
   const q = p ? p.nom : (prm.get('q')||'').slice(0,80);
   if(!q) return;
-  lienDirect = true;
+  document.body.classList.add('arrivee-produit');
   const inp = document.getElementById('search');
-  inp.value = q; searchTerm = dvNorm(q);
+  inp.value = q; searchTerm = normaliserRecherche(q);
   document.getElementById('search-clear').classList.add('show');
 })();
-
-// Popup de bienvenue : une fois par semaine, et jamais par-dessus un lien produit partagé
-function fermerBienvenue(){ document.getElementById('welcome-overlay').style.display='none'; lsSet('smed_bienvenue', Date.now()); }
-if(!lienDirect && Date.now() - (Number(lsGet('smed_bienvenue', 0))||0) > 7*24*3600*1000){
-  document.getElementById('welcome-overlay').style.display='flex';
-}
 
 // Touche Échap : ferme la fenêtre ouverte
 document.addEventListener('keydown', e=>{
   if(e.key!=='Escape') return;
-  if(document.getElementById('welcome-overlay').style.display!=='none') fermerBienvenue();
-  else if(document.getElementById('sheet-bg').classList.contains('open')) closeCart();
+  if(document.getElementById('sheet-bg').classList.contains('open')) closeCart();
   else if(document.getElementById('devis-overlay').style.display!=='none') fermerDevis();
 });
+
+function ouvrirSelection(vue){
+  clearSearch();
+  if(vue==='labo'){
+    setCat('Tests & Réactifs labo');
+    document.getElementById('cats').scrollIntoView({block:'start'});
+  }else{
+    voirKits(vue==='etu'?'etu':'pro',vue==='sagefemme'?'sagefemme':undefined);
+  }
+}
+
+(function(){
+  const choix = document.getElementById('projet-kit');
+  const articles = document.getElementById('projet-articles');
+  const total = document.getElementById('projet-total');
+  const envoyer = document.getElementById('projet-envoyer');
+
+  function lignes(){
+    return [...articles.querySelectorAll('input')].map(champ=>({
+      produit: PROD_PAR_ID.get(Number(champ.dataset.produit)),
+      quantite: Math.min(999,Math.max(0,Math.floor(Number(champ.value)||0)))
+    })).filter(ligne=>ligne.quantite>0);
+  }
+
+  function montant(liste){
+    return liste.reduce((s,{produit,quantite})=>s+produit.prix*quantite,0);
+  }
+
+  function actualiser(){
+    const liste = lignes();
+    total.textContent = 'Estimation : '+fmt(montant(liste))+' F CFA';
+    envoyer.disabled = liste.length===0;
+  }
+
+  function afficher(){
+    const kit = KIT_PAR_ID.get(choix.value);
+    articles.innerHTML = kit.items.map(([id,qte])=>{
+      const p = PROD_PAR_ID.get(id);
+      if(!p) return '';
+      return '<label class="accueil-ligne"><span>'+esc(p.nom)+' · '+fmt(p.prix)+' F CFA</span>'+
+        '<input type="number" min="0" max="999" step="1" inputmode="numeric" data-produit="'+id+'" value="'+qte+'"></label>';
+    }).join('');
+    actualiser();
+  }
+
+  choix.addEventListener('change',afficher);
+  articles.addEventListener('input',actualiser);
+  envoyer.addEventListener('click',()=>{
+    const liste = lignes();
+    if(!liste.length) return;
+    const lieu = document.getElementById('projet-lieu').value.trim();
+    const message = [
+      'Bonjour Smedicalis, je souhaite un devis pour équiper un cabinet de sage-femme.',
+      choix.selectedOptions[0].textContent,
+      ...liste.map(({produit,quantite})=>quantite+' × '+produit.nom),
+      'Estimation catalogue : '+fmt(montant(liste))+' F CFA',
+      lieu?'Destination : '+lieu:''
+    ].filter(Boolean).join('\n');
+    window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(message),'_blank','noopener');
+  });
+  afficher();
+})();
 
 renderCats(); renderGrid(); updateCartBar();
 
