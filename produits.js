@@ -128,7 +128,7 @@ window.CATALOGUE = [
 {"id":128,"nom":"Chariot 2 étagères Industriel","prix":46500,"cat":"Mobilier médical","desc":"Chariot médical inox 2 étagères, modèle industriel"},
 {"id":129,"nom":"Chariot 2 étagères Local","prix":20500,"cat":"Mobilier médical","desc":"Chariot médical 2 étagères, fabrication locale"},
 {"id":130,"nom":"Fauteuil roulant noir","prix":95000,"cat":"Mobilier médical","desc":"Fauteuil roulant standard, couleur noire","photo":"images/fauteuil-roulant.jpg"},
-{"id":131,"nom":"Lit d'Hospitalisation (Local)","prix":45000,"cat":"Mobilier médical","desc":"Lit d'hôpital fabrication locale"},
+{"id":131,"nom":"Lit d'Hospitalisation (Local)","prix":45000,"cat":"Mobilier médical","desc":"Lit d'hôpital fabrication locale","photo":"images/lit-hospitalisation-local.webp"},
 {"id":132,"nom":"Lit médicalisé","prix":750000,"cat":"Mobilier médical","desc":"Lit médicalisé réglable électriquement","photo":"images/lit-medicalise.jpg"},
 {"id":133,"nom":"Pèse Adulte","prix":17500,"cat":"Mobilier médical","desc":"Pèse-personne mécanique médical"},
 {"id":134,"nom":"Poubelle 30L","prix":5000,"cat":"Mobilier médical","desc":"Poubelle médicale 30 litres avec pédale"},
