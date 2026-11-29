@@ -401,84 +401,138 @@ body.panier-vide .cart-bar {display:none}
 .conseil-cabinet video {display:block;width:min(100%,360px);height:auto;aspect-ratio:9/16;margin:12px auto;background:#eef3f9;border-radius:12px}
 .conseil-cabinet .accueil-actions {margin-bottom:0}
 @media(max-width:599px){.accueil{margin:12px auto}}
+
+.catalogue-tete,.suite-boutique {width:min(100% - 2 * var(--gut),1320px);margin:28px auto}
+.catalogue-tete h2,.suite-boutique h2 {font:800 clamp(24px,5vw,38px)/1.12 'Sora',sans-serif;letter-spacing:-.035em;color:#102746;margin:0 0 12px}
+.catalogue-tete h2::after,.suite-boutique h2::after {content:"";display:block;width:58px;height:3px;border-radius:3px;background:#f5871f;margin-top:8px}
+.catalogue-recherche {display:block;width:100%;padding:12px 16px;border:1px solid #9faec3;border-radius:24px;background:#fff;color:#102746;font:inherit}
+.catalogue-tete {margin-bottom:8px}
+.catalogue-fin .cats {gap:8px}
+.catalogue-fin .cat-chip:not(.active) {background:#e1f3fc;color:#102746;border-color:transparent}
+.catalogue-fin .cat-chip.active {background:#f5871f;color:#19293d;border-color:#f5871f}
+.catalogue-fin .prod {border-radius:16px}
+.catalogue-fin .prod-nom {font-size:clamp(13px,2vw,16px);font-weight:800;color:#102746}
+.catalogue-fin .prod-prix,.catalogue-fin .prod-prix span {color:#a34400}
+.suite-boutique {display:grid;gap:20px}
+.suite-boutique .commande-etapes {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none;counter-reset:etape}
+.commande-etapes li {counter-increment:etape;display:grid;align-content:start;gap:6px;padding:clamp(8px,2vw,18px);border-radius:16px;background:#e2f4fd;color:#102746;font-weight:800;text-align:center;line-height:1.3}
+.commande-etapes li::before {content:counter(etape);display:grid;place-items:center;width:28px;height:28px;margin:0 auto;border-radius:50%;background:#f5871f;color:#17263b}
+.commande-etapes span {display:block;font-size:1.55rem}
+.suite-boutique .bloc-service {display:grid;grid-template-columns:1fr .85fr;align-items:center;gap:12px;padding:clamp(12px,3vw,24px);border-radius:20px;background:#e2f4fd;color:#102746}
+.bloc-service p {margin:0 0 12px;line-height:1.45}
+.bloc-service strong {color:#a34400}
+.bloc-service .livraison-photo {width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.suite-boutique .bloc-contact {background:linear-gradient(115deg,#e2f4fd 28%,#8cddf2 100%)}
+.bloc-contact .accueil-avatar {justify-self:center;width:clamp(73px,23vw,132px)}
+.bloc-contact .accueil-btn {background:#f5871f;border-color:#f5871f;color:#152841;width:fit-content}
+.suite-boutique .pied-boutique {display:grid;gap:14px;background:#102746;color:#fff;border-radius:20px;padding:20px}
+.pied-identite {display:flex;gap:12px;align-items:center}
+.pied-identite img {width:55px;height:55px;object-fit:contain;border-radius:10px;background:#fff}
+.pied-identite p {margin:4px 0 0;color:#d6e5f5}
+.pied-boutique nav {display:flex;flex-wrap:wrap;gap:9px 18px}
+.pied-boutique a,.pied-boutique button {color:#fff;text-decoration:underline;background:none;border:none;padding:5px 0;font:inherit;cursor:pointer}
+.pied-boutique small {color:#d6e5f5}
+@media(max-width:420px){.commande-etapes li{font-size:.74rem}.bloc-service h2{font-size:21px}.bloc-service p{font-size:.88rem}}
+
+body {background:#fff}
+.hdr.entete-smedicalis {position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px var(--gut);background:#fff;color:#102746;box-shadow:none;border-bottom:1px solid #e0ebf5}
+.entete-marque {display:flex;align-items:center;gap:8px;color:#047a9d;text-decoration:none;font:800 clamp(18px,4vw,27px)/1 'Sora',sans-serif}
+.entete-marque b {color:#ad4800}
+.entete-menu > summary {cursor:pointer;display:grid;place-items:center;min-width:45px;min-height:45px;list-style:none;font-size:1.65rem}
+.entete-menu > summary::-webkit-details-marker {display:none}
+.entete-menu nav {position:absolute;top:100%;right:var(--gut);z-index:1;display:grid;gap:6px;min-width:160px;padding:10px;background:#fff;border:1px solid #b6cce5;border-radius:12px;box-shadow:0 10px 28px #10274623}
+.entete-menu nav a,.entete-menu nav button {padding:10px;background:#fff;border:none;text-align:left;font:inherit;color:#102746;cursor:pointer;text-decoration:none}
+.accueil {width:min(100%,1320px);max-width:none;margin-top:0;padding-inline:clamp(12px,2vw,24px)}
+.accueil .hero-smedicalis {position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;min-height:clamp(380px,44vw,600px);gap:0;padding:clamp(18px,5vw,58px);background:linear-gradient(125deg,#e0f3fd 20%,#a8dffc 68%,#42bddb);border-radius:0 0 26px 26px;color:#102746;overflow:hidden}
+.hero-smedicalis::before {content:"";position:absolute;inset:12% 0 0 53%;border-radius:25% 0 0;background:#0b9fca24;z-index:-1}
+.hero-texte {position:relative;z-index:1}
+.accueil .hero-texte h1 {font-size:clamp(30px,5.7vw,66px);max-width:12em}
+.accueil .hero-texte p {color:#173d62;margin:0 0 18px}
+.hero-texte strong,.mise-en-avant strong {color:#aa4300}
+.hero-mascotte {position:absolute;bottom:0;right:0;width:56%;height:99%;object-fit:contain;object-position:right bottom}
+.hero-texte .accueil-btn,.mise-en-avant .accueil-btn {width:fit-content;gap:8px;background:#ff9b36;border-color:transparent;color:#182737;border-radius:999px;padding:11px 17px}
+@media(min-width:600px){.hero-texte .accueil-btn {margin-left:auto;margin-right:12%}}
+.titre-section {font:800 clamp(24px,5vw,38px)/1.12 'Sora',sans-serif;color:#102746;letter-spacing:-.03em}
+.accueil h2.titre-section {font-size:clamp(24px,5vw,38px);margin-top:20px}
+.titre-section::after {content:"";display:block;width:58px;height:3px;border-radius:3px;background:#f5871f;margin-top:8px}
+.accueil-carte {background:#e5f4fc}
+.accueil-carte img {height:clamp(75px,17vw,185px)}
+.mise-en-avant {display:grid;grid-template-columns:1.25fr 1fr;align-items:center;margin-top:20px;border-radius:22px;background:linear-gradient(115deg,#e0f3fd,#8bdcf1);overflow:hidden;color:#102746}
+.mise-en-avant div {padding:clamp(12px,4vw,34px)}
+.mise-en-avant h2 {font:800 clamp(23px,4.6vw,46px)/1.08 'Sora',sans-serif;margin:0}
+.mise-en-avant img,.contact-mascotte {display:block;width:100%;height:auto;align-self:end}
+.conseil-cabinet {padding:0;border:0;margin-top:16px}
+.conseils-grille {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.conseil {background:#eaf5fb;border-radius:14px;overflow:hidden;padding-bottom:10px}
+.conseil h3,.conseil a {display:block;margin:7px 10px;font-size:clamp(.83rem,2.1vw,1.15rem);color:#102746}
+.conseil a {color:#006783}
+.conseil-lecture {position:relative;display:block;width:100%;padding:0;border:0;background:#d8ebf5;cursor:pointer}
+.conseil-lecture img {width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 36%;display:block}
+.conseil-lecture span {position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;height:44px;border:2px solid white;border-radius:50%;background:#fe8824;color:#17263b}
+#conseil-dialog {margin:auto;border:0;border-radius:16px;padding:16px;width:min(92%,420px);color:#102746}
+#conseil-dialog::backdrop {background:#102746b5}
+#conseil-dialog form {text-align:right}
+#conseil-dialog form button {font-size:24px;min-width:42px;min-height:42px;border:0;background:#e0f3fd;border-radius:10px;cursor:pointer}
+#conseil-dialog video {display:block;width:100%;max-height:65dvh;background:#102746;aspect-ratio:9/16}
+.catalogue-fin #cats {scroll-margin-top:12px}
+#catalogue-titre,#projet-cabinet {scroll-margin-top:12px}
+@media(max-width:599px){
+  .accueil .hero-smedicalis {display:block;min-height:460px;padding:22px 16px}
+  .accueil .hero-texte h1 {max-width:11em}
+  .hero-mascotte {width:90%;height:69%;right:-3%}
+  .hero-texte .accueil-btn {position:absolute;top:270px;left:0;font-size:.85rem;padding-inline:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hero-texte {animation:hero-entree .55s ease-out both}
+  .hero-mascotte {animation:hero-entree .68s .08s ease-out both}
+  @keyframes hero-entree {from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+}
 </style>
 
-<div class="hdr">
-  <div class="hdr-top">
-    <div class="brand">
-      <img class="brand-logo" src="data:image/jpeg;base64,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" alt="Logo Smedicalis" width="48" height="48">
-      <div>
-        <div class="brand-name">SMEDICALIS</div>
-        <div class="brand-sub">Matériel Médical · Bamako</div>
-      </div>
-    </div>
-    <div class="hdr-actions">
-      <a class="hdr-tel" href="tel:+22391124892">📞 Appeler<small>91 12 48 92</small></a>
-      <a class="hdr-ic hdr-wa" href="https://wa.me/22391124892?text=Bonjour%20SMEDICALIS%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20vos%20produits" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
-      <a class="hdr-ic hdr-fb" href="https://www.facebook.com/share/1BP4AEXmfc/" target="_blank" rel="noopener" aria-label="Facebook">f</a>
-    </div>
-  </div>
-  <div class="search-row">
-  <div class="search-box">
-    <span class="si">🔍</span>
-    <input type="search" id="search" placeholder="Rechercher un matériel..." oninput="onSearch(this.value)" autocomplete="off" enterkeyhint="search" aria-label="Rechercher un matériel">
-    <span class="sc" id="search-clear" onclick="clearSearch()" role="button" aria-label="Effacer la recherche">✕</span>
-  </div>
-  <button class="btn-devis" onclick="ouvrirDevis()" aria-label="Devis rapide">🧾<small>Devis</small></button>
-  </div>
-</div>
-
-<div class="trust">
-  <div><b>🚚</b>Bamako & Régions</div>
-  <div><b>✅</b>Matériel garanti</div>
-  <div><b>💵</b>Paiement livraison</div>
-</div>
+<header class="hdr entete-smedicalis">
+  <a class="entete-marque" href="./" aria-label="Accueil S Medicalis"><img src="logo.png" width="54" height="54" alt=""><span><b>S</b> MEDICALIS</span></a>
+  <details class="entete-menu">
+    <summary aria-label="Menu"><span aria-hidden="true">☰</span></summary>
+    <nav aria-label="Navigation principale">
+      <a href="#catalogue-titre" onclick="ouvrirCatalogue()">Catalogue</a>
+      <button type="button" onclick="ouvrirDevis()">Devis rapide</button>
+      <a href="#contact">Contact</a>
+      <a href="tel:+22391124892">Appeler</a>
+    </nav>
+  </details>
+</header>
 
 <section class="accueil" aria-labelledby="titre-accueil">
-  <div class="accueil-intro">
-    <div>
-      <h1 id="titre-accueil">Du premier tensiomètre au cabinet complet.</h1>
-      <p>Matériel médical à Bamako pour les étudiants, cabinets et laboratoires.</p>
-      <div class="accueil-actions">
-        <a class="accueil-btn" href="#projet-cabinet" onclick="document.getElementById('projet-cabinet').open=true">Équiper mon cabinet</a>
-      </div>
+  <div class="accueil-intro hero-smedicalis">
+    <div class="hero-texte">
+      <h1 id="titre-accueil">Du premier tensiomètre au <strong>cabinet complet.</strong></h1>
+      <p>Matériel médical à Bamako.</p>
+      <a class="accueil-btn accueil-btn-principal" href="#catalogue-titre" onclick="ouvrirCatalogue()">Voir le catalogue <span aria-hidden="true">→</span></a>
     </div>
-    <div class="accueil-avatar-action">
-      <a class="accueil-btn accueil-btn-principal" href="#cats" onclick="ouvrirCatalogue()">Voir le catalogue <span aria-hidden="true">↓</span></a>
-      <div class="accueil-avatar" aria-hidden="true">
-        <img src="images/avatar-smedicalis.webp" width="1026" height="1536" alt="" decoding="async">
-      </div>
-    </div>
+    <img class="hero-mascotte" src="images/mascotte-smedicalis.webp" width="760" height="695" alt="" fetchpriority="high">
   </div>
-  <h2>Que cherchez-vous ?</h2>
+  <h2 class="titre-section">Matériel médical</h2>
   <div class="accueil-besoins">
     <a class="accueil-carte" href="#projet-cabinet" onclick="document.getElementById('projet-cabinet').open=true">
       <img src="images/doppler-foetal.jpg" alt="" decoding="async">
-      <span>Équiper un cabinet <b aria-hidden="true">→</b></span>
+      <span>Cabinet <b aria-hidden="true">→</b></span>
     </a>
     <button class="accueil-carte" type="button" onclick="ouvrirSelection('etu')">
       <img src="images/stethoscope.jpg" alt="" decoding="async">
-      <span>Préparer mes stages <b aria-hidden="true">→</b></span>
+      <span>Stages <b aria-hidden="true">→</b></span>
     </button>
     <button class="accueil-carte" type="button" onclick="ouvrirSelection('labo')">
       <img src="images/centrifugeuse.jpg" alt="" decoding="async">
-      <span>Approvisionner un labo <b aria-hidden="true">→</b></span>
+      <span>Laboratoire <b aria-hidden="true">→</b></span>
     </button>
   </div>
-  <section class="conseil-cabinet" aria-labelledby="titre-conseil-cabinet">
-    <h2 id="titre-conseil-cabinet">Vous cherchez un local pour votre cabinet ?</h2>
-    <p>Avant de louer, vérifiez notamment l’accès à l’eau et l’intimité des patientes.</p>
-    <details class="accueil-projet">
-      <summary>Regarder la vidéo · 34 s</summary>
-      <video controls playsinline preload="none" width="360" height="640" poster="videos/choisir-son-local.webp" aria-label="Choisir son local pour un cabinet de sage-femme">
-        <source src="videos/choisir-son-local.mp4" type="video/mp4">
-        <a href="videos/choisir-son-local.mp4">Ouvrir la vidéo</a>
-      </video>
-    </details>
-    <div class="accueil-actions">
-      <a class="accueil-btn accueil-btn-principal" href="https://smedicalis.lovable.app/">Voir le guide complet</a>
-      <a class="accueil-btn" href="#projet-cabinet" onclick="document.getElementById('projet-cabinet').open=true">Estimer mon matériel</a>
+  <section class="mise-en-avant" aria-labelledby="equipement-titre">
+    <div>
+      <h2 id="equipement-titre">Équipez votre <strong>cabinet</strong></h2>
+      <p>Adaptez votre liste et estimez votre budget.</p>
+      <a class="accueil-btn accueil-btn-principal" href="#projet-cabinet" onclick="document.getElementById('projet-cabinet').open=true">Estimer mon matériel <span aria-hidden="true">→</span></a>
     </div>
+    <img src="images/mascotte-smedicalis.webp" width="760" height="695" alt="" loading="lazy" decoding="async">
   </section>
   <details class="accueil-projet" id="projet-cabinet">
     <summary>Préparer un cabinet de sage-femme</summary>
@@ -495,30 +549,36 @@ body.panier-vide .cart-bar {display:none}
     <p><button class="accueil-btn accueil-btn-principal" id="projet-envoyer" type="button">Envoyer mon projet sur WhatsApp</button></p>
     <button class="accueil-btn" type="button" onclick="ouvrirSelection('sagefemme')">Voir les kits sage-femme</button>
   </details>
+  <section class="conseil-cabinet" aria-labelledby="titre-conseil-cabinet">
+    <h2 class="titre-section" id="titre-conseil-cabinet">Les conseils S Medicalis</h2>
+    <div class="conseils-grille">
+      <article class="conseil">
+        <button class="conseil-lecture" type="button" onclick="ouvrirConseil(this,'choisir-son-local.mp4','Choisir son local')" aria-label="Regarder Choisir son local">
+          <img src="videos/choisir-son-local.webp" alt="" loading="lazy" decoding="async"><span aria-hidden="true">▶</span>
+        </button>
+        <h3>Choisir son local</h3>
+        <a href="https://smedicalis.lovable.app/">Voir le guide complet →</a>
+      </article>
+      <article class="conseil">
+        <button class="conseil-lecture" type="button" onclick="ouvrirConseil(this,'comment-commander.mp4','Comment commander')" aria-label="Regarder Comment commander">
+          <img src="videos/comment-commander.webp" alt="" loading="lazy" decoding="async"><span aria-hidden="true">▶</span>
+        </button>
+        <h3>Comment commander</h3>
+      </article>
+    </div>
+  </section>
+  <dialog id="conseil-dialog" aria-labelledby="conseil-video-titre">
+    <form method="dialog"><button type="submit" aria-label="Fermer la vidéo">×</button></form>
+    <h2 id="conseil-video-titre"></h2>
+    <video id="conseil-video" controls playsinline preload="none"></video>
+  </dialog>
 </section>
 
-<!-- KITS + S EXPRESS MEDICAL -->
-<div class="promos">
-  <button class="promo promo-etu" onclick="voirKits('etu')">
-    <span><span class="p-sup" style="display:block">Promotion étudiants</span>
-    <span class="p-tit" style="display:block">🎓 Kits étudiants <span class="pc-etu">−10%</span></span>
-    <span class="p-sub" style="display:block">Médecine · Infirmier · Sage-femme — prix réduit à l'achat sur le site</span></span>
-    <span class="p-go">Voir les kits →</span>
-  </button>
-  <button class="promo promo-pro" onclick="voirKits('pro')">
-    <span><span class="p-sup" style="display:block">Espace professionnels</span>
-    <span class="p-tit" style="display:block">👩‍⚕️ Kits cabinet & clinique</span>
-    <span class="p-sub" style="display:block">Sage-femme · Infirmier · Médecin — kits prêts à l'emploi ou devis sur mesure</span></span>
-    <span class="p-go">Découvrir →</span>
-  </button>
-  <div class="promo promo-exp">
-    <div><div class="p-sup">Livraison assurée par</div>
-    <div class="p-tit">⚡ S Express Medical</div>
-    <div class="p-sub">Bamako jusqu'à 18h · Toutes régions</div></div>
-    <a class="p-go" href="https://sexpressmedical.com" target="_blank" rel="noopener">Voir →</a>
+<section class="catalogue-fin" aria-labelledby="catalogue-titre">
+  <div class="catalogue-tete">
+    <h2 id="catalogue-titre" tabindex="-1">Catalogue</h2>
+    <input id="search" class="catalogue-recherche" type="search" aria-label="Rechercher dans le catalogue" placeholder="Rechercher un matériel" oninput="onSearch(this.value)">
   </div>
-</div>
-
 <div class="cats" id="cats" tabindex="-1"></div>
 <div class="count-bar">
   <span id="count-bar" aria-live="polite"></span>
@@ -530,14 +590,54 @@ body.panier-vide .cart-bar {display:none}
   </select>
 </div>
 <div class="grid" id="grid"></div>
-<section aria-labelledby="showroom-titre" style="max-width:800px;margin:32px auto;padding:0 16px">
-  <h2 id="showroom-titre">Projet de showroom Smedicalis</h2>
-  <figure style="margin:12px 0 0">
-    <img src="images/projet-showroom-smedicalis.webp" width="1100" height="614" loading="lazy" decoding="async" alt="Projet d’aménagement du showroom Smedicalis avec rayonnages et bureau d’accueil" style="display:block;width:100%;height:auto;border-radius:12px">
-    <figcaption style="margin-top:8px">Visuel de projection du futur showroom à Bamako.</figcaption>
-  </figure>
 </section>
-<footer class="foot">Photos et illustrations non contractuelles : le modèle livré peut différer. · <a href="credits.html">Crédits photos</a> · <a href="admin.html" rel="nofollow">Gestion</a></footer>
+<div class="suite-boutique">
+  <section aria-labelledby="commande-titre">
+    <h2 id="commande-titre">Comment commander ?</h2>
+    <ol class="commande-etapes">
+      <li><span aria-hidden="true">🛒</span>Choisissez vos articles</li>
+      <li><span aria-hidden="true">☷</span>Vérifiez votre panier</li>
+      <li><span aria-hidden="true">☏</span>Confirmez sur WhatsApp</li>
+    </ol>
+  </section>
+  <section class="bloc-service" aria-labelledby="livraison-titre">
+    <div>
+      <h2 id="livraison-titre">Livraison à <strong>Bamako</strong> et en région</h2>
+      <p>Indiquez votre quartier ou votre ville pour confirmer les frais.</p>
+      <a href="https://sexpressmedical.com" target="_blank" rel="noopener">S Express Medical →</a>
+    </div>
+    <img class="livraison-photo" src="images/livraison-bamako.webp" width="640" height="480" alt="Illustration d’un livreur à moto à Bamako" loading="lazy" decoding="async">
+  </section>
+  <section class="bloc-service bloc-contact" id="contact" aria-labelledby="contact-titre">
+    <div>
+      <h2 id="contact-titre">Besoin d’aide ?</h2>
+      <p>Un produit, un devis ou une livraison.</p>
+      <a class="accueil-btn" href="https://wa.me/22391124892" target="_blank" rel="noopener">Contactez-nous sur WhatsApp</a>
+    </div>
+    <img class="contact-mascotte" src="images/mascotte-smedicalis.webp" width="760" height="695" alt="" loading="lazy" decoding="async">
+  </section>
+  <footer class="pied-boutique">
+    <div class="pied-identite">
+      <img src="logo.png" width="55" height="55" alt="" loading="lazy">
+      <div><strong>S Medicalis</strong><p>Halles de Bamako · Sogoniko</p></div>
+    </div>
+    <nav aria-label="Liens de pied de page">
+      <a href="#catalogue-titre" onclick="ouvrirCatalogue()">Catalogue</a>
+      <button type="button" onclick="ouvrirDevis()">Devis</button>
+      <a href="#contact">Contact</a>
+      <a href="credits.html">Crédits photos</a>
+      <a href="admin.html" rel="nofollow">Gestion</a>
+    </nav>
+    <details>
+      <summary>Projet de showroom Smedicalis</summary>
+      <figure style="margin:12px 0 0">
+        <img src="images/projet-showroom-smedicalis.webp" width="1100" height="614" loading="lazy" decoding="async" alt="Projet d’aménagement du showroom Smedicalis" style="display:block;width:100%;height:auto;border-radius:12px">
+        <figcaption>Visuel de projection du futur showroom à Bamako.</figcaption>
+      </figure>
+    </details>
+    <small>Photos et illustrations non contractuelles. Le modèle livré peut différer.</small>
+  </footer>
+</div>
 
 <div class="cart-bar">
   <div class="cart-info">
@@ -998,7 +1098,7 @@ function renderCats(){
     chip(V_ETU, '🎓', 'kit-chip') + chip(V_PRO, '👩‍⚕️', 'kit-chip pro') +
     CATS.slice(1).map(c=>chip(c, CAT_CHIP_ICONS[c]||'📦')).join('');
 }
-function setCat(c){ kitCible=null; document.body.classList.remove('arrivee-kit'); activeCat=c; renderCats(); renderGrid(); window.scrollTo({top:0,behavior:'smooth'}); }
+function setCat(c){ kitCible=null; document.body.classList.remove('arrivee-kit'); activeCat=c; renderCats(); renderGrid(); document.getElementById('cats').scrollIntoView({block:'start'}); }
 // Ouvre directement une vue kits (depuis les bannières ou un lien partagé)
 function voirKits(vue, pub){
   kitCible = null; document.body.classList.remove('arrivee-kit');
@@ -1053,7 +1153,7 @@ function prodHtml(p){
     '<div class="prod-body">'+
       '<div class="prod-nom">'+esc(p.nom)+'</div>'+
       (p.desc?'<div class="prod-desc">'+esc(p.desc)+'</div>':'')+
-      '<div class="prod-prix">'+fmt(p.prix)+' <span>CFA</span></div>'+
+      '<div class="prod-prix">'+fmt(p.prix)+' <span>F CFA</span></div>'+
       ctrlHtml(p)+
       '<button class="prod-share" onclick="shareProd('+p.id+')">↗ Partager</button>'+
     '</div>'+
@@ -1241,8 +1341,8 @@ function normaliserRecherche(v){
     .replace(/\bappareil (?:de|pour la) tension\b/g,'tensiometre')
     .replace(/\blit d hopital\b/g,'lit hospitalisation');
 }
-function onSearch(v){ searchTerm=normaliserRecherche(v); document.getElementById('search-clear').classList.toggle('show',v.length>0); renderGrid(); }
-function clearSearch(){ document.getElementById('search').value=''; searchTerm=''; document.getElementById('search-clear').classList.remove('show'); renderGrid(); }
+function onSearch(v){ document.getElementById('search').value=v; searchTerm=normaliserRecherche(v); renderGrid(); }
+function clearSearch(){ onSearch(''); }
 
 // ─── Démarrage ───
 document.querySelectorAll('.pc-etu').forEach(e=>{ e.textContent = pct(REMISE_ETUDIANT); });
@@ -1270,7 +1370,6 @@ document.querySelectorAll('.pc-etu').forEach(e=>{ e.textContent = pct(REMISE_ETU
   document.body.classList.add('arrivee-produit');
   const inp = document.getElementById('search');
   inp.value = q; searchTerm = normaliserRecherche(q);
-  document.getElementById('search-clear').classList.add('show');
 })();
 
 // Touche Échap : ferme la fenêtre ouverte
@@ -1280,6 +1379,21 @@ document.addEventListener('keydown', e=>{
   else if(document.getElementById('devis-overlay').style.display!=='none') fermerDevis();
 });
 
+function ouvrirConseil(bouton, fichier, titre){
+  const dialogue = document.getElementById('conseil-dialog');
+  const video = document.getElementById('conseil-video');
+  document.getElementById('conseil-video-titre').textContent = titre;
+  video.src = 'videos/'+fichier;
+  dialogue.addEventListener('close',()=>{
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    bouton.focus();
+  },{once:true});
+  dialogue.showModal();
+  video.play().catch(()=>{});
+}
+
 function ouvrirCatalogue(){
   clearSearch();
   kitCible = null;
@@ -1287,7 +1401,8 @@ function ouvrirCatalogue(){
   document.body.classList.remove('arrivee-kit','arrivee-produit');
   renderCats();
   renderGrid();
-  document.getElementById('cats').focus({preventScroll:true});
+  document.querySelector('.entete-menu').open = false;
+  document.getElementById('catalogue-titre').focus({preventScroll:true});
 }
 
 function ouvrirSelection(vue){
