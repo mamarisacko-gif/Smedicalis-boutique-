@@ -357,7 +357,11 @@ Pèse adulte - 1"
 .accueil h1 {font-family:'Sora',sans-serif;font-size:clamp(28px,4.4vw,51px);line-height:1.1;letter-spacing:-.035em;margin:0 0 12px}
 .accueil p {margin:8px 0 12px;line-height:1.5}
 .accueil-intro p {color:#e2edf8}
-.accueil-photo {display:block;width:100%;aspect-ratio:16/8;object-fit:cover;border-radius:14px;background:#234568}
+.accueil-avatar-action {display:flex;align-items:center;justify-content:center;gap:10px}
+.accueil-avatar {position:relative;width:clamp(82px,26%,116px);flex:none;aspect-ratio:176/340;overflow:hidden;border-radius:14px;background:#253043}
+.accueil-avatar img {position:absolute;width:583%;max-width:none;height:auto;left:-295%;top:-309%;display:block}
+.accueil-avatar-action .accueil-btn {padding-inline:14px}
+#cats:focus-visible {outline:2px solid #174b83;outline-offset:3px}
 .accueil-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
 .accueil-intro .accueil-actions {margin-bottom:0}
 .accueil-intro .accueil-btn-principal {background:#ffae4a;color:#1a2535;border-color:#ffae4a}
@@ -373,7 +377,7 @@ Pèse adulte - 1"
 }
 @media(max-width:599px){
   .accueil-intro {grid-template-columns:1fr;gap:14px;padding:18px}
-  .accueil-photo {aspect-ratio:16/6}
+  .accueil-avatar-action {justify-content:flex-start}
   .accueil-besoins {gap:6px}
   .accueil-carte img {height:66px}
   .accueil-carte span {font-size:.74rem;padding:7px;align-items:start}
@@ -436,11 +440,15 @@ body.panier-vide .cart-bar {display:none}
       <h1 id="titre-accueil">Du premier tensiomètre au cabinet complet.</h1>
       <p>Matériel médical à Bamako pour les étudiants, cabinets et laboratoires.</p>
       <div class="accueil-actions">
-        <a class="accueil-btn accueil-btn-principal" href="#cats">Voir le catalogue</a>
         <a class="accueil-btn" href="#projet-cabinet" onclick="document.getElementById('projet-cabinet').open=true">Équiper mon cabinet</a>
       </div>
     </div>
-    <img class="accueil-photo" src="images/lit-hospitalisation-local.webp" alt="Lit d’hospitalisation de fabrication locale">
+    <div class="accueil-avatar-action">
+      <a class="accueil-btn accueil-btn-principal" href="#cats" onclick="ouvrirCatalogue()">Voir le catalogue <span aria-hidden="true">↓</span></a>
+      <div class="accueil-avatar" aria-hidden="true">
+        <img src="images/avatar-smedicalis.webp" width="1026" height="1536" alt="" decoding="async">
+      </div>
+    </div>
   </div>
   <h2>Que cherchez-vous ?</h2>
   <div class="accueil-besoins">
@@ -511,7 +519,7 @@ body.panier-vide .cart-bar {display:none}
   </div>
 </div>
 
-<div class="cats" id="cats"></div>
+<div class="cats" id="cats" tabindex="-1"></div>
 <div class="count-bar">
   <span id="count-bar" aria-live="polite"></span>
   <select class="sort-sel" id="sort-sel" onchange="setSort(this.value)" aria-label="Trier les produits">
@@ -1271,6 +1279,16 @@ document.addEventListener('keydown', e=>{
   if(document.getElementById('sheet-bg').classList.contains('open')) closeCart();
   else if(document.getElementById('devis-overlay').style.display!=='none') fermerDevis();
 });
+
+function ouvrirCatalogue(){
+  clearSearch();
+  kitCible = null;
+  activeCat = 'Tous';
+  document.body.classList.remove('arrivee-kit','arrivee-produit');
+  renderCats();
+  renderGrid();
+  document.getElementById('cats').focus({preventScroll:true});
+}
 
 function ouvrirSelection(vue){
   clearSearch();
