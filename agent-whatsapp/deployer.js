@@ -37,14 +37,12 @@ async function choisirNumero() {
 }
 
 async function choisirModele() {
-  if (process.env.KAPSO_MODELE) return { provider_model_name: process.env.KAPSO_MODELE };
-  try {
-    const { data = [] } = await appel('GET', '/provider_models');
-    const nom = m => m.name || m.model_name || '';
-    const m = data.find(x => /sonnet/i.test(nom(x))) || data.find(x => /claude/i.test(nom(x)));
-    if (m) { console.log(`Modèle : ${nom(m)}`); return { provider_model_id: m.id }; }
-  } catch (e) { console.warn('Liste des modèles indisponible, modèle par défaut de Kapso.', e.message); }
-  return {};
+  const voulu = process.env.KAPSO_MODELE || 'claude-sonnet-5-5';
+  const { data = [] } = await appel('GET', '/provider_models');
+  const m = data.find(x => x.name === voulu && x.deprecation_status === 'active');
+  if (!m) throw new Error(`Modèle « ${voulu} » indisponible sur Kapso (voir GET /provider_models).`);
+  console.log(`Modèle : ${m.name}`);
+  return { provider_model_id: m.id };
 }
 
 async function trouverWorkflow() {
