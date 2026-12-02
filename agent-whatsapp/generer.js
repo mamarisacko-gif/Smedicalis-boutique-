@@ -31,7 +31,8 @@ const fcfa = n => n.toLocaleString('fr-FR').replace(/\s/g, ' ') + ' FCFA';
 function texteCatalogue(produits) {
   return produits.map(p =>
     `${p.nom} — ${fcfa(p.prix)} — catégorie : ${p.cat}` +
-    (p.desc ? ` — ${p.desc}` : '') + ` — lien : ${SITE}/?p=${p.id}`
+    (p.desc ? ` — ${p.desc}` : '') +
+    (p.photo ? ` — photo : ${SITE}/${encodeURI(p.photo)}` : '') + ` — lien : ${SITE}/?p=${p.id}`
   ).join('\n');
 }
 
@@ -65,7 +66,7 @@ function generer() {
   const kits = lireKits();
   const config = {
     system_prompt: fs.readFileSync(path.join(__dirname, 'consignes.md'), 'utf8'),
-    temperature: 0.2,
+    temperature: 0.4,
     max_tokens: 2048,
     message_delivery_mode: 'auto_send_assistant_text',
     flow_agent_knowledge_bases: [
