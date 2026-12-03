@@ -443,15 +443,20 @@ body {background:#fff}
 .entete-menu nav {position:absolute;top:100%;right:var(--gut);z-index:1;display:grid;gap:6px;min-width:160px;padding:10px;background:#fff;border:1px solid #b6cce5;border-radius:12px;box-shadow:0 10px 28px #10274623}
 .entete-menu nav a,.entete-menu nav button {padding:10px;background:#fff;border:none;text-align:left;font:inherit;color:#102746;cursor:pointer;text-decoration:none}
 .accueil {width:min(100%,1320px);max-width:none;margin-top:0;padding-inline:clamp(12px,2vw,24px)}
-.accueil .hero-smedicalis {position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;min-height:clamp(380px,44vw,600px);gap:0;padding:clamp(18px,5vw,58px);background:linear-gradient(125deg,#e0f3fd 20%,#a8dffc 68%,#42bddb);border-radius:0 0 26px 26px;color:#102746;overflow:hidden}
-.hero-smedicalis::before {content:"";position:absolute;inset:12% 0 0 53%;border-radius:25% 0 0;background:#0b9fca24;z-index:-1}
-.hero-texte {position:relative;z-index:1}
-.accueil .hero-texte h1 {font-size:clamp(30px,5.7vw,66px);max-width:12em}
-.accueil .hero-texte p {color:#173d62;margin:0 0 18px}
-.hero-texte strong,.mise-en-avant strong {color:#aa4300}
-.hero-mascotte {position:absolute;bottom:0;right:0;width:56%;height:99%;object-fit:contain;object-position:right bottom}
+ .accueil .hero-smedicalis {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:center;gap:0;padding:0;isolation:isolate;overflow:hidden;
+  background:radial-gradient(ellipse at 90% 24%,#115777,#072a42 54%,#061e30);
+  color:#fff;border-radius:0 0 26px 26px;
+}
+.hero-texte {padding:clamp(22px,5vw,68px);padding-right:0}
+.accueil .hero-texte h1 {color:#fff;font:800 clamp(38px,5.3vw,72px)/1.04 Georgia,serif;max-width:12em;letter-spacing:-.035em}
+.accueil .hero-texte p {color:#e0edf5;font-size:clamp(16px,2vw,23px);margin:0 0 22px}
+.accueil .hero-texte h1::after {content:"";display:block;width:clamp(66px,20%,145px);height:4px;background:#26d2db;margin:16px 0;border-radius:9px}
+.mise-en-avant strong {color:#aa4300}
+.hero-mascotte {display:block;width:100%;height:auto;align-self:end;object-fit:contain}
 .hero-texte .accueil-btn,.mise-en-avant .accueil-btn {width:fit-content;gap:8px;background:#ff9b36;border-color:transparent;color:#182737;border-radius:999px;padding:11px 17px}
-@media(min-width:600px){.hero-texte .accueil-btn {margin-left:auto;margin-right:12%}}
+
 .titre-section {font:800 clamp(24px,5vw,38px)/1.12 'Sora',sans-serif;color:#102746;letter-spacing:-.03em}
 .accueil h2.titre-section {font-size:clamp(24px,5vw,38px);margin-top:20px}
 .titre-section::after {content:"";display:block;width:58px;height:3px;border-radius:3px;background:#f5871f;margin-top:8px}
@@ -477,10 +482,10 @@ body {background:#fff}
 .catalogue-fin #cats {scroll-margin-top:12px}
 #catalogue-titre,#projet-cabinet {scroll-margin-top:12px}
 @media(max-width:599px){
-  .accueil .hero-smedicalis {display:block;min-height:460px;padding:22px 16px}
-  .accueil .hero-texte h1 {max-width:11em}
-  .hero-mascotte {width:90%;height:69%;right:-3%}
-  .hero-texte .accueil-btn {position:absolute;top:270px;left:0;font-size:.85rem;padding-inline:12px}
+  .accueil .hero-smedicalis {grid-template-columns:minmax(0,1fr)}
+  .hero-texte {padding:24px 19px 0}
+  .accueil .hero-texte h1 {font-size:clamp(32px,8.3vw,46px)}
+  .hero-mascotte {width:min(100%,390px);margin-left:auto}
 }
 .accueil h2.selection-titre {font-size:clamp(29px,5.5vw,43px)}
 .selection-titre strong {color:#a94400}
@@ -518,8 +523,8 @@ body {background:#fff}
 <section class="accueil" aria-labelledby="titre-accueil">
   <div class="accueil-intro hero-smedicalis">
     <div class="hero-texte">
-      <h1 id="titre-accueil">Du premier tensiomètre au <strong>cabinet complet.</strong></h1>
-      <p>Matériel médical à Bamako.</p>
+      <h1 id="titre-accueil">Le matériel médical, à portée de main.</h1>
+      <p>Pour les particuliers, les étudiants et les professionnels de santé.</p>
       <a class="accueil-btn accueil-btn-principal bouton-catalogue" href="#catalogue-titre" onclick="ouvrirCatalogue()">Voir le catalogue <span aria-hidden="true">→</span></a>
     </div>
     <img class="hero-mascotte" src="images/mascotte-smedicalis.webp" width="760" height="695" alt="" fetchpriority="high">
