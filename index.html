@@ -505,6 +505,45 @@ body {background:#fff}
   @keyframes catalogue-fleche {0%,100%{transform:none}50%{transform:translateX(4px)}}
   @keyframes catalogue-trait {from{transform:scaleX(.15)}to{transform:scaleX(1)}}
 }
+
+/* Catalogue, panier et services */
+.catalogue-fin {
+  width:min(100% - 2 * var(--gut),1320px);margin:32px auto;
+  background:#f3f8fa;border:1px solid #d9e7ed;border-radius:24px;
+  padding:clamp(12px,3vw,34px);
+}
+.catalogue-fin :is(.catalogue-tete,.cats,.count-bar,.grid) {width:100%;max-width:none;margin-inline:0;padding-inline:0}
+.catalogue-fin .catalogue-tete {margin-top:0}
+.catalogue-tete h2 {color:#072a42}
+.catalogue-tete h2::after {background:#18a9b4}
+.catalogue-fin .catalogue-recherche {min-height:48px;border-radius:12px;padding-inline:14px}
+.catalogue-fin .grid {gap:clamp(8px,2vw,20px)}
+.catalogue-fin .prod {min-width:0;border-color:#d9e7ed;box-shadow:0 4px 15px #072a420b}
+.catalogue-fin .prod.in-cart {border-color:#e37a23}
+.catalogue-fin .prod-nom {overflow-wrap:anywhere}
+.catalogue-fin .prod-img {border-bottom:1px solid #e4edf1}
+.catalogue-fin .prod-add,.cart-btn:not(:disabled) {min-height:44px;background:#ff9b36;color:#17283a}
+.catalogue-fin .prod-share {min-height:44px}
+.cart-bar {border-top-color:#d9e7ed;color:#072a42}
+.cart-total,.sh-total-val {color:#072a42}
+.suite-boutique {display:grid;gap:20px}
+.suite-boutique > section:first-child {
+  padding:clamp(18px,3vw,36px);border:1px solid #d9e7ed;
+  background:#f3f8fa;border-radius:20px;
+}
+.suite-boutique .commande-etapes {margin-bottom:0}
+.suite-boutique .bloc-contact,.suite-boutique .pied-boutique {background:#072a42;color:#ecf7fb}
+.suite-boutique .bloc-contact h2,.suite-boutique .bloc-contact p {color:inherit}
+.suite-boutique .bloc-contact .accueil-btn {background:#ff9b36;color:#17283a}
+.catalogue-fin :focus-visible,.suite-boutique :focus-visible,.hero-texte :focus-visible {
+  outline:3px solid #078797;outline-offset:3px;
+}
+@media(max-width:420px) {
+  .catalogue-fin {border-radius:16px}
+  .catalogue-fin .prod-body {padding-inline:8px}
+  .catalogue-fin .prod-add {padding-inline:5px;font-size:.78rem}
+  .suite-boutique .commande-etapes {display:grid;grid-template-columns:1fr}
+}
 </style>
 
 <header class="hdr entete-smedicalis">
@@ -637,7 +676,7 @@ body {background:#fff}
   <footer class="pied-boutique">
     <div class="pied-identite">
       <img src="logo.png" width="55" height="55" alt="" loading="lazy">
-      <div><strong>S Medicalis</strong><p>Halles de Bamako · Sogoniko</p></div>
+      <div><strong>S Medicalis</strong><p>Dépôt de Torokorobougou · rue Dr Sacko</p></div>
     </div>
     <nav aria-label="Liens de pied de page">
       <a href="#catalogue-titre" onclick="ouvrirCatalogue()">Catalogue</a>
@@ -662,14 +701,14 @@ body {background:#fff}
     <div class="cart-count" id="cart-count">Panier vide</div>
     <div class="cart-total" id="cart-total">0 CFA</div>
   </div>
-  <button class="cart-btn" id="cart-btn" onclick="openCart()" disabled>🛒 Commander</button>
+  <button class="cart-btn" id="cart-btn" onclick="openCart()" disabled>🛒 Voir le panier</button>
 </div>
 
 <div class="sheet-bg" id="sheet-bg" onclick="closeCart(event)">
   <div class="sheet">
     <div class="sh-handle"></div>
     <div class="sh-title">🛒 Votre commande</div>
-    <div class="sh-sub">Vérifiez vos articles puis envoyez sur WhatsApp</div>
+    <div class="sh-sub">Vérifiez vos articles et indiquez vos coordonnées de livraison.</div>
     <div id="cart-items"></div>
     <button class="btn-vider" onclick="viderPanier()">🗑️ Vider le panier</button>
     <div class="sh-total">
@@ -677,15 +716,15 @@ body {background:#fff}
       <span class="sh-total-val" id="sheet-total">0 CFA</span>
     </div>
     <div class="field">
-      <label>Votre nom / structure *</label>
+      <label for="cli-nom">Votre nom / structure *</label>
       <input type="text" id="cli-nom" placeholder="Ex: Clinique Espoir, Dr. Traoré..." autocomplete="name">
     </div>
     <div class="field">
-      <label>Téléphone *</label>
+      <label for="cli-tel">Téléphone *</label>
       <input type="tel" id="cli-tel" placeholder="Ex: 70 00 00 00" inputmode="tel" autocomplete="tel">
     </div>
     <div class="field">
-      <label>Lieu de livraison (optionnel)</label>
+      <label for="cli-lieu">Lieu de livraison (optionnel)</label>
       <input type="text" id="cli-lieu" placeholder="Ex: Hamdallaye ACI 2000">
     </div>
     <div class="note-info">💡 Les prix affichés sont indicatifs. Le montant final (remise sur volume, livraison) sera confirmé par Smedicalis.</div>
