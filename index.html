@@ -438,6 +438,16 @@ body {background:#fff}
 .hdr.entete-smedicalis {position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px var(--gut);background:#fff;color:#102746;box-shadow:none;border-bottom:1px solid #e0ebf5}
 .entete-marque {display:flex;align-items:center;gap:8px;color:#047a9d;text-decoration:none;font:800 clamp(18px,4vw,27px)/1 'Sora',sans-serif}
 .entete-marque b {color:#ad4800}
+.entete-navigation {display:none}
+@media(min-width:900px) {
+  .entete-menu {display:none}
+  .entete-navigation {display:flex;align-items:center;gap:clamp(16px,2.8vw,36px)}
+  .entete-navigation a,.entete-navigation button {
+    border:0;background:none;color:#102746;font:inherit;font-weight:700;
+    padding:10px 0;text-decoration:none;cursor:pointer;
+  }
+  .entete-navigation a:hover,.entete-navigation button:hover {text-decoration:underline}
+}
 .entete-menu > summary {cursor:pointer;display:grid;place-items:center;min-width:45px;min-height:45px;list-style:none;font-size:1.65rem}
 .entete-menu > summary::-webkit-details-marker {display:none}
 .entete-menu nav {position:absolute;top:100%;right:var(--gut);z-index:1;display:grid;gap:6px;min-width:160px;padding:10px;background:#fff;border:1px solid #b6cce5;border-radius:12px;box-shadow:0 10px 28px #10274623}
@@ -548,6 +558,12 @@ body {background:#fff}
 
 <header class="hdr entete-smedicalis">
   <a class="entete-marque" href="./" aria-label="Accueil S Medicalis"><img src="logo.png" width="54" height="54" alt=""><span><b>S</b> MEDICALIS</span></a>
+  <nav class="entete-navigation" aria-label="Navigation principale">
+    <a href="#catalogue-titre" onclick="ouvrirCatalogue()">Catalogue</a>
+    <a href="#projet-cabinet" onclick="document.getElementById('projet-cabinet').open=true">Kits professionnels</a>
+    <button type="button" onclick="ouvrirDevis()">Devis rapide</button>
+    <a href="#contact">Contact</a>
+  </nav>
   <details class="entete-menu">
     <summary aria-label="Menu"><span aria-hidden="true">☰</span></summary>
     <nav aria-label="Navigation principale">
@@ -668,7 +684,7 @@ body {background:#fff}
   <section class="bloc-service bloc-contact" id="contact" aria-labelledby="contact-titre">
     <div>
       <h2 id="contact-titre">Besoin d’aide ?</h2>
-      <p>Un produit, un devis ou une livraison.</p>
+      <p>Une question sur un produit, un devis ou une livraison ?</p>
       <a class="accueil-btn" href="https://wa.me/22391124892" target="_blank" rel="noopener">Contactez-nous sur WhatsApp</a>
     </div>
     <img class="contact-mascotte" src="images/mascotte-smedicalis.webp" width="760" height="695" alt="" loading="lazy" decoding="async">
@@ -682,6 +698,8 @@ body {background:#fff}
       <a href="#catalogue-titre" onclick="ouvrirCatalogue()">Catalogue</a>
       <button type="button" onclick="ouvrirDevis()">Devis</button>
       <a href="#contact">Contact</a>
+      <a href="https://smedicalis.lovable.app/">Guide pour ouvrir son cabinet</a>
+      <a href="confidentialite.html">Confidentialité</a>
       <a href="credits.html">Crédits photos</a>
       <a href="admin.html" rel="nofollow">Gestion</a>
     </nav>
