@@ -438,20 +438,35 @@ body {background:#fff}
 .hdr.entete-smedicalis {position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px var(--gut);background:#fff;color:#102746;box-shadow:none;border-bottom:1px solid #e0ebf5}
 .entete-marque {display:flex;align-items:center;gap:8px;color:#047a9d;text-decoration:none;font:800 clamp(18px,4vw,27px)/1 'Sora',sans-serif}
 .entete-marque b {color:#ad4800}
+.entete-navigation {display:none}
+@media(min-width:900px) {
+  .entete-menu {display:none}
+  .entete-navigation {display:flex;align-items:center;gap:clamp(16px,2.8vw,36px)}
+  .entete-navigation a,.entete-navigation button {
+    border:0;background:none;color:#102746;font:inherit;font-weight:700;
+    padding:10px 0;text-decoration:none;cursor:pointer;
+  }
+  .entete-navigation a:hover,.entete-navigation button:hover {text-decoration:underline}
+}
 .entete-menu > summary {cursor:pointer;display:grid;place-items:center;min-width:45px;min-height:45px;list-style:none;font-size:1.65rem}
 .entete-menu > summary::-webkit-details-marker {display:none}
 .entete-menu nav {position:absolute;top:100%;right:var(--gut);z-index:1;display:grid;gap:6px;min-width:160px;padding:10px;background:#fff;border:1px solid #b6cce5;border-radius:12px;box-shadow:0 10px 28px #10274623}
 .entete-menu nav a,.entete-menu nav button {padding:10px;background:#fff;border:none;text-align:left;font:inherit;color:#102746;cursor:pointer;text-decoration:none}
 .accueil {width:min(100%,1320px);max-width:none;margin-top:0;padding-inline:clamp(12px,2vw,24px)}
-.accueil .hero-smedicalis {position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;min-height:clamp(380px,44vw,600px);gap:0;padding:clamp(18px,5vw,58px);background:linear-gradient(125deg,#e0f3fd 20%,#a8dffc 68%,#42bddb);border-radius:0 0 26px 26px;color:#102746;overflow:hidden}
-.hero-smedicalis::before {content:"";position:absolute;inset:12% 0 0 53%;border-radius:25% 0 0;background:#0b9fca24;z-index:-1}
-.hero-texte {position:relative;z-index:1}
-.accueil .hero-texte h1 {font-size:clamp(30px,5.7vw,66px);max-width:12em}
-.accueil .hero-texte p {color:#173d62;margin:0 0 18px}
-.hero-texte strong,.mise-en-avant strong {color:#aa4300}
-.hero-mascotte {position:absolute;bottom:0;right:0;width:56%;height:99%;object-fit:contain;object-position:right bottom}
+ .accueil .hero-smedicalis {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:center;gap:0;padding:0;isolation:isolate;overflow:hidden;
+  background:radial-gradient(ellipse at 90% 24%,#115777,#072a42 54%,#061e30);
+  color:#fff;border-radius:0 0 26px 26px;
+}
+.hero-texte {padding:clamp(22px,5vw,68px);padding-right:0}
+.accueil .hero-texte h1 {color:#fff;font:800 clamp(38px,5.3vw,72px)/1.04 Georgia,serif;max-width:12em;letter-spacing:-.035em}
+.accueil .hero-texte p {color:#e0edf5;font-size:clamp(16px,2vw,23px);margin:0 0 22px}
+.accueil .hero-texte h1::after {content:"";display:block;width:clamp(66px,20%,145px);height:4px;background:#26d2db;margin:16px 0;border-radius:9px}
+.mise-en-avant strong {color:#aa4300}
+.hero-mascotte {display:block;width:100%;height:auto;align-self:end;object-fit:contain}
 .hero-texte .accueil-btn,.mise-en-avant .accueil-btn {width:fit-content;gap:8px;background:#ff9b36;border-color:transparent;color:#182737;border-radius:999px;padding:11px 17px}
-@media(min-width:600px){.hero-texte .accueil-btn {margin-left:auto;margin-right:12%}}
+
 .titre-section {font:800 clamp(24px,5vw,38px)/1.12 'Sora',sans-serif;color:#102746;letter-spacing:-.03em}
 .accueil h2.titre-section {font-size:clamp(24px,5vw,38px);margin-top:20px}
 .titre-section::after {content:"";display:block;width:58px;height:3px;border-radius:3px;background:#f5871f;margin-top:8px}
@@ -477,10 +492,10 @@ body {background:#fff}
 .catalogue-fin #cats {scroll-margin-top:12px}
 #catalogue-titre,#projet-cabinet {scroll-margin-top:12px}
 @media(max-width:599px){
-  .accueil .hero-smedicalis {display:block;min-height:460px;padding:22px 16px}
-  .accueil .hero-texte h1 {max-width:11em}
-  .hero-mascotte {width:90%;height:69%;right:-3%}
-  .hero-texte .accueil-btn {position:absolute;top:270px;left:0;font-size:.85rem;padding-inline:12px}
+  .accueil .hero-smedicalis {grid-template-columns:minmax(0,1fr)}
+  .hero-texte {padding:24px 19px 0}
+  .accueil .hero-texte h1 {font-size:clamp(32px,8.3vw,46px)}
+  .hero-mascotte {width:min(100%,390px);margin-left:auto}
 }
 .accueil h2.selection-titre {font-size:clamp(29px,5.5vw,43px)}
 .selection-titre strong {color:#a94400}
@@ -500,10 +515,55 @@ body {background:#fff}
   @keyframes catalogue-fleche {0%,100%{transform:none}50%{transform:translateX(4px)}}
   @keyframes catalogue-trait {from{transform:scaleX(.15)}to{transform:scaleX(1)}}
 }
+
+/* Catalogue, panier et services */
+.catalogue-fin {
+  width:min(100% - 2 * var(--gut),1320px);margin:32px auto;
+  background:#f3f8fa;border:1px solid #d9e7ed;border-radius:24px;
+  padding:clamp(12px,3vw,34px);
+}
+.catalogue-fin :is(.catalogue-tete,.cats,.count-bar,.grid) {width:100%;max-width:none;margin-inline:0;padding-inline:0}
+.catalogue-fin .catalogue-tete {margin-top:0}
+.catalogue-tete h2 {color:#072a42}
+.catalogue-tete h2::after {background:#18a9b4}
+.catalogue-fin .catalogue-recherche {min-height:48px;border-radius:12px;padding-inline:14px}
+.catalogue-fin .grid {gap:clamp(8px,2vw,20px)}
+.catalogue-fin .prod {min-width:0;border-color:#d9e7ed;box-shadow:0 4px 15px #072a420b}
+.catalogue-fin .prod.in-cart {border-color:#e37a23}
+.catalogue-fin .prod-nom {overflow-wrap:anywhere}
+.catalogue-fin .prod-img {border-bottom:1px solid #e4edf1}
+.catalogue-fin .prod-add,.cart-btn:not(:disabled) {min-height:44px;background:#ff9b36;color:#17283a}
+.catalogue-fin .prod-share {min-height:44px}
+.cart-bar {border-top-color:#d9e7ed;color:#072a42}
+.cart-total,.sh-total-val {color:#072a42}
+.suite-boutique {display:grid;gap:20px}
+.suite-boutique > section:first-child {
+  padding:clamp(18px,3vw,36px);border:1px solid #d9e7ed;
+  background:#f3f8fa;border-radius:20px;
+}
+.suite-boutique .commande-etapes {margin-bottom:0}
+.suite-boutique .bloc-contact,.suite-boutique .pied-boutique {background:#072a42;color:#ecf7fb}
+.suite-boutique .bloc-contact h2,.suite-boutique .bloc-contact p {color:inherit}
+.suite-boutique .bloc-contact .accueil-btn {background:#ff9b36;color:#17283a}
+.catalogue-fin :focus-visible,.suite-boutique :focus-visible,.hero-texte :focus-visible {
+  outline:3px solid #078797;outline-offset:3px;
+}
+@media(max-width:420px) {
+  .catalogue-fin {border-radius:16px}
+  .catalogue-fin .prod-body {padding-inline:8px}
+  .catalogue-fin .prod-add {padding-inline:5px;font-size:.78rem}
+  .suite-boutique .commande-etapes {display:grid;grid-template-columns:1fr}
+}
 </style>
 
 <header class="hdr entete-smedicalis">
   <a class="entete-marque" href="./" aria-label="Accueil S Medicalis"><img src="logo.png" width="54" height="54" alt=""><span><b>S</b> MEDICALIS</span></a>
+  <nav class="entete-navigation" aria-label="Navigation principale">
+    <a href="#catalogue-titre" onclick="ouvrirCatalogue()">Catalogue</a>
+    <a href="#projet-cabinet" onclick="document.getElementById('projet-cabinet').open=true">Kits professionnels</a>
+    <button type="button" onclick="ouvrirDevis()">Devis rapide</button>
+    <a href="#contact">Contact</a>
+  </nav>
   <details class="entete-menu">
     <summary aria-label="Menu"><span aria-hidden="true">☰</span></summary>
     <nav aria-label="Navigation principale">
@@ -518,8 +578,8 @@ body {background:#fff}
 <section class="accueil" aria-labelledby="titre-accueil">
   <div class="accueil-intro hero-smedicalis">
     <div class="hero-texte">
-      <h1 id="titre-accueil">Du premier tensiomètre au <strong>cabinet complet.</strong></h1>
-      <p>Matériel médical à Bamako.</p>
+      <h1 id="titre-accueil">Le matériel médical, à portée de main.</h1>
+      <p>Pour les particuliers, les étudiants et les professionnels de santé.</p>
       <a class="accueil-btn accueil-btn-principal bouton-catalogue" href="#catalogue-titre" onclick="ouvrirCatalogue()">Voir le catalogue <span aria-hidden="true">→</span></a>
     </div>
     <img class="hero-mascotte" src="images/mascotte-smedicalis.webp" width="760" height="695" alt="" fetchpriority="high">
@@ -624,7 +684,7 @@ body {background:#fff}
   <section class="bloc-service bloc-contact" id="contact" aria-labelledby="contact-titre">
     <div>
       <h2 id="contact-titre">Besoin d’aide ?</h2>
-      <p>Un produit, un devis ou une livraison.</p>
+      <p>Une question sur un produit, un devis ou une livraison ?</p>
       <a class="accueil-btn" href="https://wa.me/22391124892" target="_blank" rel="noopener">Contactez-nous sur WhatsApp</a>
     </div>
     <img class="contact-mascotte" src="images/mascotte-smedicalis.webp" width="760" height="695" alt="" loading="lazy" decoding="async">
@@ -632,12 +692,14 @@ body {background:#fff}
   <footer class="pied-boutique">
     <div class="pied-identite">
       <img src="logo.png" width="55" height="55" alt="" loading="lazy">
-      <div><strong>S Medicalis</strong><p>Halles de Bamako · Sogoniko</p></div>
+      <div><strong>S Medicalis</strong><p>Dépôt de Torokorobougou · rue Dr Sacko</p></div>
     </div>
     <nav aria-label="Liens de pied de page">
       <a href="#catalogue-titre" onclick="ouvrirCatalogue()">Catalogue</a>
       <button type="button" onclick="ouvrirDevis()">Devis</button>
       <a href="#contact">Contact</a>
+      <a href="https://smedicalis.lovable.app/">Guide pour ouvrir son cabinet</a>
+      <a href="confidentialite.html">Confidentialité</a>
       <a href="credits.html">Crédits photos</a>
       <a href="admin.html" rel="nofollow">Gestion</a>
     </nav>
@@ -657,14 +719,14 @@ body {background:#fff}
     <div class="cart-count" id="cart-count">Panier vide</div>
     <div class="cart-total" id="cart-total">0 CFA</div>
   </div>
-  <button class="cart-btn" id="cart-btn" onclick="openCart()" disabled>🛒 Commander</button>
+  <button class="cart-btn" id="cart-btn" onclick="openCart()" disabled>🛒 Voir le panier</button>
 </div>
 
 <div class="sheet-bg" id="sheet-bg" onclick="closeCart(event)">
   <div class="sheet">
     <div class="sh-handle"></div>
     <div class="sh-title">🛒 Votre commande</div>
-    <div class="sh-sub">Vérifiez vos articles puis envoyez sur WhatsApp</div>
+    <div class="sh-sub">Vérifiez vos articles et indiquez vos coordonnées de livraison.</div>
     <div id="cart-items"></div>
     <button class="btn-vider" onclick="viderPanier()">🗑️ Vider le panier</button>
     <div class="sh-total">
@@ -672,15 +734,15 @@ body {background:#fff}
       <span class="sh-total-val" id="sheet-total">0 CFA</span>
     </div>
     <div class="field">
-      <label>Votre nom / structure *</label>
+      <label for="cli-nom">Votre nom / structure *</label>
       <input type="text" id="cli-nom" placeholder="Ex: Clinique Espoir, Dr. Traoré..." autocomplete="name">
     </div>
     <div class="field">
-      <label>Téléphone *</label>
+      <label for="cli-tel">Téléphone *</label>
       <input type="tel" id="cli-tel" placeholder="Ex: 70 00 00 00" inputmode="tel" autocomplete="tel">
     </div>
     <div class="field">
-      <label>Lieu de livraison (optionnel)</label>
+      <label for="cli-lieu">Lieu de livraison (optionnel)</label>
       <input type="text" id="cli-lieu" placeholder="Ex: Hamdallaye ACI 2000">
     </div>
     <div class="note-info">💡 Les prix affichés sont indicatifs. Le montant final (remise sur volume, livraison) sera confirmé par Smedicalis.</div>
