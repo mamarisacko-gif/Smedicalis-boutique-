@@ -49,15 +49,37 @@ function texteKits(produits, { kits, etudiant, pro }) {
   }).join('\n');
 }
 
+// Tri du premier message : un client (ou un message ambigu) va à l'agent ; un message personnel,
+// familial, de fournisseur ou incompréhensible part en silence à l'humain (aucune réponse envoyée).
+// « client » est en premier : c'est le choix de repli de Kapso si l'IA du tri échoue.
+const TRI = [
+  { label: 'client', description: 'Le message vient d\'un client ou prospect, ou c\'est une simple salutation : ' +
+    'question sur un produit, un prix, un kit, une commande, une livraison, la boutique, du matériel médical. ' +
+    'En cas de doute, choisir celui-ci.' },
+  { label: 'personnel', description: 'Le message n\'est clairement pas une demande de client : message personnel ou ' +
+    'familial (tonton, tantie, grand frère, côrô, maman…), conversation privée, fournisseur ou livreur qui parle ' +
+    'd\'un approvisionnement, publicité, message vocal ou texte incompréhensible.' },
+];
+
 function definition(config) {
   return {
     nodes: [
-      { id: 'start', type: 'flow-node', position: { x: 100, y: 100 },
+      { id: 'start', type: 'flow-node', position: { x: 100, y: 200 },
         data: { node_type: 'start', config: {}, display_name: 'Message reçu' } },
-      { id: 'agent_smedicalis', type: 'flow-node', position: { x: 400, y: 100 },
+      { id: 'tri', type: 'flow-node', position: { x: 350, y: 200 },
+        data: { node_type: 'decide', display_name: 'Client ou personnel ?',
+          config: { decision_type: 'ai', conditions: TRI, llm_configuration: {} } } },
+      { id: 'agent_smedicalis', type: 'flow-node', position: { x: 650, y: 100 },
         data: { node_type: 'agent', display_name: 'Assistant SMEDICALIS', config } },
+      { id: 'humain', type: 'flow-node', position: { x: 650, y: 320 },
+        data: { node_type: 'handoff', display_name: 'Pour l\'équipe (sans réponse)',
+          config: { reason: 'Message personnel ou hors vente : aucune réponse automatique envoyée.' } } },
     ],
-    edges: [{ source: 'start', target: 'agent_smedicalis', label: 'next' }],
+    edges: [
+      { source: 'start', target: 'tri', label: 'next' },
+      { source: 'tri', target: 'agent_smedicalis', label: 'client' },
+      { source: 'tri', target: 'humain', label: 'personnel' },
+    ],
   };
 }
 

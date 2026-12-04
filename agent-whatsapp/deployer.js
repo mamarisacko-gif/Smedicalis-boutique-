@@ -56,7 +56,13 @@ async function trouverWorkflow() {
 (async () => {
   const phoneNumberId = await choisirNumero();
   const { definition, nbProduits, nbKits } = generer();
-  Object.assign(definition.nodes[1].data.config, await choisirModele());
+  const modele = await choisirModele();
+  for (const n of definition.nodes) {
+    if (n.data.node_type === 'agent') Object.assign(n.data.config, modele);
+    if (n.data.node_type === 'decide') { Object.assign(n.data.config, modele); Object.assign(n.data.config.llm_configuration, modele); }
+  }
+  // KAPSO_ACTIF=0 : met à jour l'agent sans l'allumer (réglages en cours).
+  const actif = process.env.KAPSO_ACTIF !== '0';
 
   let w = await trouverWorkflow();
   if (!w) {
@@ -71,12 +77,13 @@ async function trouverWorkflow() {
   }
 
   await appel('PUT', `/workflows/${w.id}/triggers`, { triggers: [
-    { trigger_type: 'inbound_message', phone_number_id: phoneNumberId, active: true },
+    { trigger_type: 'inbound_message', phone_number_id: phoneNumberId, active: actif },
   ] });
 
-  if (w.status !== 'active') {
-    const frais = (await appel('GET', `/workflows/${w.id}`)).data;
-    await appel('PATCH', `/workflows/${w.id}`, { workflow: { lock_version: frais.lock_version, status: 'active' } });
+  const statut = actif ? 'active' : 'draft';
+  const frais = (await appel('GET', `/workflows/${w.id}`)).data;
+  if (frais.status !== statut) {
+    await appel('PATCH', `/workflows/${w.id}`, { workflow: { lock_version: frais.lock_version, status: statut } });
   }
-  console.log(`✅ Agent actif : ${nbProduits} produits, ${nbKits} kits.`);
+  console.log(`${actif ? '✅ Agent actif' : '⏸️  Agent mis à jour mais éteint'} : ${nbProduits} produits, ${nbKits} kits.`);
 })().catch(e => { console.error('❌', e.message); process.exit(1); });

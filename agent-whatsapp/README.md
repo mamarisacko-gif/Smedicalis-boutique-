@@ -17,6 +17,7 @@ Un assistant IA répond aux clients sur WhatsApp : prix, produits, kits, prise d
 4. **Déployer** : donnez la clé à Claude, qui lance `deployer.js`. Ou ajoutez-la dans GitHub comme secret `KAPSO_API_KEY` (Settings → Secrets and variables → Actions), puis lancez l'action « Agent WhatsApp ».
    - S'il y a plusieurs numéros sur le projet Kapso (par exemple le Sandbox et le vrai numéro), ajoutez aussi la **variable** GitHub `KAPSO_NUMERO` avec le numéro qui doit répondre (ex. `22394432150`).
    - Modèle IA par défaut : `claude-sonnet-5-5`. Pour en changer, variable `KAPSO_MODELE`.
+   - `KAPSO_ACTIF=0` met l'agent à jour sans l'allumer (pendant les réglages).
 
 ## Après une passation à un humain
 
