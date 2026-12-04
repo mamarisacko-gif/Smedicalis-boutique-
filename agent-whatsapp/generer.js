@@ -54,12 +54,33 @@ function texteKits(produits, { kits, etudiant, pro }) {
 // « client » est en premier : c'est le choix de repli de Kapso si l'IA du tri échoue.
 const TRI = [
   { label: 'client', description: 'Le message vient d\'un client ou prospect, ou c\'est une simple salutation : ' +
-    'question sur un produit, un prix, un kit, une commande, une livraison, la boutique, du matériel médical. ' +
+    'question sur un produit, un médicament, un prix, un kit, une commande, une livraison, la boutique, du matériel médical. ' +
     'En cas de doute, choisir celui-ci.' },
   { label: 'personnel', description: 'Le message n\'est clairement pas une demande de client : message personnel ou ' +
     'familial (tonton, tantie, grand frère, côrô, maman…), conversation privée, fournisseur ou livreur qui parle ' +
     'd\'un approvisionnement, publicité, message vocal ou texte incompréhensible.' },
 ];
+
+// Fichiers CSV (séparateur « ; », première ligne = en-têtes) fournis par le propriétaire.
+function lireCsv(nom) {
+  const [tete, ...lignes] = fs.readFileSync(path.join(__dirname, nom), 'utf8').trim().split('\n');
+  const cles = tete.split(';');
+  return lignes.filter(Boolean).map(l => Object.fromEntries(l.split(';').map((v, i) => [cles[i], v.trim()])));
+}
+
+function texteMedicaments() {
+  return lireCsv('medicaments.csv').map(m =>
+    `${m.nom} — ${fcfa(Number(m.prix))} (${m.conditionnement.split(' · ')[0].toLowerCase()})` +
+    (m.prix_carton ? ` — carton : ${fcfa(Number(m.prix_carton))}` : '') +
+    ` — conditionnement : ${m.conditionnement} — rayon : ${m.forme}`
+  ).join('\n');
+}
+
+function textePrixRecents() {
+  return lireCsv('prix_recents.csv').map(p =>
+    `${p.produit} — ${fcfa(Number(p.prix))} — prix pratiqué le ${p.date}`
+  ).join('\n');
+}
 
 function definition(config) {
   return {
@@ -96,6 +117,13 @@ function generer() {
         knowledge_base_text: texteCatalogue(produits) },
       { name: 'kits', description: 'Kits (étudiants et professionnels) avec prix remisé, contenu et lien. Une ligne par kit.',
         knowledge_base_text: texteKits(produits, kits) },
+      { name: 'medicaments', description: 'Catalogue des médicaments (comprimés, sirops, injectables, perfusions, ' +
+        'pommades, ovules, antiseptiques) : prix à la boîte ou au flacon, et prix au carton. Une ligne par médicament.',
+        knowledge_base_text: texteMedicaments() },
+      { name: 'prix_recents', description: 'Prix de vente récents d\'autres produits et médicaments (noms abrégés, ' +
+        'ex. « Amoxi sp », « Cathéter G24 (B/100) »). À utiliser seulement si le produit n\'est ni dans catalogue, ' +
+        'ni dans medicaments. Prix indicatif, à confirmer par un conseiller.',
+        knowledge_base_text: textePrixRecents() },
     ],
   };
   return { definition: definition(config), nbProduits: produits.length, nbKits: kits.kits.length };
