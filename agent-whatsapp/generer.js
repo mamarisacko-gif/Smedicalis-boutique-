@@ -82,29 +82,42 @@ function textePrixRecents() {
   ).join('\n');
 }
 
-function definition(config) {
-  return {
-    nodes: [
-      { id: 'start', type: 'flow-node', position: { x: 100, y: 200 },
-        data: { node_type: 'start', config: {}, display_name: 'Message reçu' } },
-      { id: 'tri', type: 'flow-node', position: { x: 350, y: 200 },
-        data: { node_type: 'decide', display_name: 'Client ou personnel ?',
-          config: { decision_type: 'ai', conditions: TRI, llm_configuration: {} } } },
-      { id: 'agent_smedicalis', type: 'flow-node', position: { x: 650, y: 100 },
-        data: { node_type: 'agent', display_name: 'Assistant SMEDICALIS', config } },
-      { id: 'humain', type: 'flow-node', position: { x: 650, y: 320 },
-        data: { node_type: 'handoff', display_name: 'Pour l\'équipe (sans réponse)',
-          config: { reason: 'Message personnel ou hors vente : aucune réponse automatique envoyée.' } } },
-    ],
-    edges: [
-      { source: 'start', target: 'tri', label: 'next' },
-      { source: 'tri', target: 'agent_smedicalis', label: 'client' },
-      { source: 'tri', target: 'humain', label: 'personnel' },
-    ],
-  };
+// filtreId : identifiant de la fonction Kapso qui reconnaît les numéros personnels (voir deployer.js).
+// Sans liste de numéros, le filtre est absent et le tri IA reçoit tous les messages.
+function definition(config, filtreId) {
+  const nodes = [
+    { id: 'start', type: 'flow-node', position: { x: 100, y: 200 },
+      data: { node_type: 'start', config: {}, display_name: 'Message reçu' } },
+    { id: 'tri', type: 'flow-node', position: { x: 600, y: 200 },
+      data: { node_type: 'decide', display_name: 'Client ou personnel ?',
+        config: { decision_type: 'ai', conditions: TRI, llm_configuration: {} } } },
+    { id: 'agent_smedicalis', type: 'flow-node', position: { x: 900, y: 100 },
+      data: { node_type: 'agent', display_name: 'Assistant SMEDICALIS', config } },
+    { id: 'humain', type: 'flow-node', position: { x: 900, y: 320 },
+      data: { node_type: 'handoff', display_name: 'Pour l\'équipe (sans réponse)',
+        config: { reason: 'Message personnel ou hors vente : aucune réponse automatique envoyée.' } } },
+  ];
+  const edges = [
+    { source: 'tri', target: 'agent_smedicalis', label: 'client' },
+    { source: 'tri', target: 'humain', label: 'personnel' },
+  ];
+  if (filtreId) {
+    nodes.push({ id: 'liste_perso', type: 'flow-node', position: { x: 350, y: 200 },
+      data: { node_type: 'decide', display_name: 'Numéro de la liste perso ?',
+        config: { decision_type: 'function', function_id: filtreId, conditions: [
+          { label: 'inconnu', description: 'Numéro absent de la liste perso : on continue vers le tri.' },
+          { label: 'perso', description: 'Numéro de la famille, d\'un ami ou d\'un fournisseur : aucune réponse.' },
+        ] } } });
+    edges.push({ source: 'start', target: 'liste_perso', label: 'next' },
+      { source: 'liste_perso', target: 'tri', label: 'inconnu' },
+      { source: 'liste_perso', target: 'humain', label: 'perso' });
+  } else {
+    edges.push({ source: 'start', target: 'tri', label: 'next' });
+  }
+  return { nodes, edges };
 }
 
-function generer() {
+function generer(filtreId) {
   const produits = lireCatalogue();
   const kits = lireKits();
   const config = {
@@ -126,7 +139,7 @@ function generer() {
         knowledge_base_text: textePrixRecents() },
     ],
   };
-  return { definition: definition(config), nbProduits: produits.length, nbKits: kits.kits.length };
+  return { definition: definition(config, filtreId), nbProduits: produits.length, nbKits: kits.kits.length };
 }
 
 module.exports = { generer };

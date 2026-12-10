@@ -19,6 +19,22 @@ Un assistant IA répond aux clients sur WhatsApp : prix, produits, kits, prise d
    - Modèle IA par défaut : `claude-sonnet-5-5`. Pour en changer, variable `KAPSO_MODELE`.
    - `KAPSO_ACTIF=0` met l'agent à jour sans l'allumer (pendant les réglages).
 
+## Famille, amis, fournisseurs : pas de réponse automatique
+
+L'agent ne répond jamais aux numéros de la **liste perso**. Tous les autres sont traités comme des clients, et un tri IA met encore de côté, sans répondre, un message personnel venu d'un numéro inconnu.
+
+1. Exportez vos contacts depuis le téléphone (Contacts → Exporter → fichier `.vcf`), ou depuis contacts.google.com (Exporter → CSV).
+2. Lancez le tri : il garde les contacts dont le nom contient un mot comme tonton, tantie, côrô, dôgô, maman, cousin, ami, chéri, fournisseur, Fsr…
+
+```bash
+node agent-whatsapp/trier_contacts.js contacts.vcf
+```
+
+3. Parcourez `agent-whatsapp/a_relire_perso.csv`, classé par mot trouvé. Pour sortir quelqu'un de la liste, supprimez son numéro dans `numeros_perso.txt`. Vos propres mots (un par ligne) vont dans `mots_perso.txt`, et les numéros à ajouter à la main dans `ajouts_perso.txt`.
+4. Le dépôt est public : ces numéros ne sont **jamais** envoyés sur GitHub (fichiers ignorés). Pour l'action GitHub, copiez le contenu de `numeros_perso.txt` dans le secret `NUMEROS_PERSO`. En local, `deployer.js` lit directement le fichier.
+
+La liste est déployée sur Kapso comme une petite fonction (« Liste perso SMEDICALIS ») appelée avant le tri.
+
 ## Après une passation à un humain
 
 L'agent s'arrête sur cette conversation. Un conseiller répond depuis la boîte de réception Kapso ou l'application WhatsApp Business.

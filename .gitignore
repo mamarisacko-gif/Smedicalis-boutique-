@@ -1,1 +1,5 @@
 agent-whatsapp/workflow.json
+agent-whatsapp/numeros_perso.txt
+agent-whatsapp/a_relire_perso.csv
+agent-whatsapp/ajouts_perso.txt
+*.vcf

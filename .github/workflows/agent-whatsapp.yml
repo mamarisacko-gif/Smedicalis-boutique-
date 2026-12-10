@@ -24,6 +24,7 @@ jobs:
           KAPSO_API_KEY: ${{ secrets.KAPSO_API_KEY }}
           KAPSO_NUMERO: ${{ vars.KAPSO_NUMERO }}
           KAPSO_MODELE: ${{ vars.KAPSO_MODELE }}
+          NUMEROS_PERSO: ${{ secrets.NUMEROS_PERSO }}
         run: |
           if [ -z "$KAPSO_API_KEY" ]; then echo "Secret KAPSO_API_KEY absent : rien à faire."; exit 0; fi
           node agent-whatsapp/deployer.js
