@@ -2,7 +2,7 @@
 // WhatsApp et l'active.
 // Usage : KAPSO_API_KEY=... node agent-whatsapp/deployer.js
 // Variables facultatives :
-//   KAPSO_NUMERO  numéro à brancher (ex. 22391124892) s'il y en a plusieurs sur le projet
+//   KAPSO_NUMERO  numéro à brancher (ex. 22394432150) s'il y en a plusieurs sur le projet
 //   KAPSO_MODELE  nom du modèle IA (sinon un modèle Claude Sonnet est choisi s'il existe)
 //   NUMEROS_PERSO numéros (famille, amis, fournisseurs) auxquels l'agent ne répond jamais,
 //                 séparés par des espaces ou des retours à la ligne. Sinon : numeros_perso.txt.
