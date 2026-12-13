@@ -278,6 +278,18 @@ body.arrivee-kit .prod.kit{grid-column:1/-1;max-width:640px;width:100%;margin:0 
   .cart-count{font-size:14px;} .cart-total{font-size:26px;}
 }
 </style>
+<style>
+.tensiometre-vedette {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:clamp(16px,4vw,44px);margin:20px 0;padding:clamp(16px,4vw,36px);border-radius:22px;background:#0b2b40;color:#fff}
+.tensiometre-vedette img {display:block;width:100%;height:auto;border-radius:16px;background:white}
+.tensiometre-vedette .vedette-label {color:#ffd166;font-weight:800;margin:0 0 6px}
+.tensiometre-vedette h2 {font-size:clamp(24px,4vw,40px);line-height:1.12;margin:0;color:#fff}
+.tensiometre-vedette p {margin:10px 0}
+.tensiometre-vedette .vedette-prix {font-size:clamp(22px,3vw,30px);color:#ffd166}
+.tensiometre-vedette .vedette-actions {display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.tensiometre-vedette .accueil-btn {width:auto;border-color:#ffd166;color:#fff;text-align:center}
+.tensiometre-vedette .vedette-panier {background:#ffd166;color:#102746}
+@media(max-width:550px){.tensiometre-vedette {grid-template-columns:1fr}.tensiometre-vedette img {max-width:260px;justify-self:center}}
+</style>
 </head>
 <body>
 
@@ -584,6 +596,20 @@ body {background:#fff}
     </div>
     <img class="hero-mascotte" src="images/mascotte-smedicalis.webp" width="760" height="695" alt="" fetchpriority="high">
   </div>
+  <section class="tensiometre-vedette" aria-labelledby="tensiometre-titre">
+    <img src="images/tensiometre-electronique.webp" width="640" height="640" alt="Tensiomètre électronique blanc à bouton orange et son emballage" decoding="async">
+    <div>
+      <p class="vedette-label">Produit en vedette</p>
+      <h2 id="tensiometre-titre">Tensiomètre électronique à brassard</h2>
+      <p>Grand écran · Mesure automatique</p>
+      <p class="vedette-prix"><strong>15 000 F CFA</strong> l’unité</p>
+      <p><strong>Offre grossistes</strong> · 10 appareils pour <strong>75 000 F CFA</strong></p>
+      <div class="vedette-actions">
+        <button type="button" class="accueil-btn vedette-panier" onclick="chgQty(187, 1)">Ajouter au panier</button>
+        <a class="accueil-btn" href="https://wa.me/22394432150?text=Bonjour%20S%20Medicalis%2C%20je%20souhaite%20commander%20le%20lot%20grossiste%20de%2010%20tensiom%C3%A8tres%20%C3%A9lectroniques%20%C3%A0%2075%20000%20F%20CFA." target="_blank" rel="noopener">Commander le lot sur WhatsApp</a>
+      </div>
+    </div>
+  </section>
   <h2 class="titre-section selection-titre"><strong>Catalogue</strong> par besoin</h2>
   <div class="accueil-besoins">
     <a class="accueil-carte" href="#projet-cabinet" onclick="document.getElementById('projet-cabinet').open=true">
@@ -756,7 +782,7 @@ body {background:#fff}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="produits.js"></script>
+<script src="produits.js?v=tensiometre"></script>
 <script>
 // ═══ CONFIG ═══
 // Numéro WhatsApp Business de Smedicalis (format international sans +)
