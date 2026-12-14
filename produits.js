@@ -183,5 +183,7 @@ window.CATALOGUE = [
 {"id":183,"nom":"Béquilles (la paire)","prix":17500,"cat":"Autres matériels","desc":"Paire de béquilles réglables","photo":"images/bequilles.jpg"},
 {"id":184,"nom":"Canne de marche","prix":5000,"cat":"Autres matériels","desc":"Canne de marche réglable"},
 {"id":185,"nom":"Déambulateur","prix":17500,"cat":"Autres matériels","desc":"Déambulateur pliable pour aide à la marche","photo":"images/deambulateur.jpg"},
-{"id":187,"nom":"Tensiomètre électronique à brassard","prix":15000,"cat":"Diagnostic & Instruments","desc":"Tensiomètre automatique à brassard avec grand écran. Offre grossistes : 10 appareils pour 75 000 F CFA.","photo":"images/tensiometre-electronique.webp"}
+{"id":187,"nom":"Tensiomètre électronique à brassard","prix":15000,"cat":"Diagnostic & Instruments","desc":"Tensiomètre automatique à brassard avec grand écran. Offre grossistes : 10 appareils pour 75 000 F CFA.","photo":"images/tensiometre-electronique.webp"},
+{"id":188,"nom":"Thermomètre à tétine","prix":3000,"cat":"Diagnostic & Instruments","desc":"Thermomètre numérique en forme de tétine. Offre revendeurs : voir le lot de 10 à 15 000 F CFA.","photo":"images/thermometre-tetine.webp"},
+{"id":189,"nom":"Thermomètre à tétine — lot de 10","prix":15000,"cat":"Diagnostic & Instruments","desc":"Offre revendeurs. Le prix correspond au lot complet de 10 thermomètres à tétine.","photo":"images/thermometre-tetine.webp"}
 ];
