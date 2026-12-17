@@ -8,12 +8,16 @@
     },
     "chrome-devtools-plugins": {
       "source": { "source": "github", "repo": "ChromeDevTools/chrome-devtools-mcp" }
+    },
+    "knowledge-work-plugins": {
+      "source": { "source": "github", "repo": "anthropics/knowledge-work-plugins" }
     }
   },
   "enabledPlugins": {
     "supabase@claude-plugins-official": true,
     "vercel@claude-plugins-official": true,
     "oh-my-claudecode@omc": true,
-    "chrome-devtools-mcp@chrome-devtools-plugins": true
+    "chrome-devtools-mcp@chrome-devtools-plugins": true,
+    "legal@knowledge-work-plugins": true
   }
 }
