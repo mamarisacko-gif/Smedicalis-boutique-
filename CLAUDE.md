@@ -34,4 +34,6 @@ Standalone page for the shop owner: search, add, edit, delete products and uploa
 
 `.claude/commands/*.md` defines the owner's custom slash commands (`/ghost`, `/humanize`, `/10x`, `/devil`, `/eli5`, `/compare`, `/pitch`, `/negotiate`, `/l99`, `/buildme`): French prompt templates taking `$ARGUMENTS`.
 
-`.claude/settings.json` enables Claude Code plugins (supabase, vercel, oh-my-claudecode, chrome-devtools-mcp) from their marketplaces.
+`.claude/skills/` holds project skills (`createur-documents`, `la-voix` from Yass's guide; `llm-council` from aiwithremy/claude-skills-llm-council; `negotiation` from wondelai/skills, MIT). Their descriptions were shortened to ≤ 200 characters so the same folders can be zipped for claude.ai; check any external skill before adding it.
+
+`.claude/settings.json` enables Claude Code plugins (supabase, vercel, oh-my-claudecode, chrome-devtools-mcp, and Anthropic's `legal` from knowledge-work-plugins) from their marketplaces.
