@@ -1,0 +1,30 @@
+# Met à jour l'agent WhatsApp Kapso dès que le catalogue ou les kits changent sur main
+# (y compris les modifications faites depuis admin.html).
+# Nécessite le secret de dépôt KAPSO_API_KEY (Settings → Secrets and variables → Actions).
+name: Agent WhatsApp
+
+on:
+  push:
+    branches: [main]
+    paths: [produits.js, index.html, 'agent-whatsapp/**']
+  workflow_dispatch:
+
+concurrency: agent-whatsapp
+
+jobs:
+  deployer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Déployer l'agent sur Kapso
+        env:
+          KAPSO_API_KEY: ${{ secrets.KAPSO_API_KEY }}
+          KAPSO_NUMERO: ${{ vars.KAPSO_NUMERO }}
+          KAPSO_MODELE: ${{ vars.KAPSO_MODELE }}
+          NUMEROS_PERSO: ${{ secrets.NUMEROS_PERSO }}
+        run: |
+          if [ -z "$KAPSO_API_KEY" ]; then echo "Secret KAPSO_API_KEY absent : rien à faire."; exit 0; fi
+          node agent-whatsapp/deployer.js
