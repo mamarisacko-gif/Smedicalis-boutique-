@@ -109,6 +109,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .prod-desc{font-size:11px;color:var(--muted);line-height:1.4;margin-bottom:6px;font-style:italic;}
 .prod-prix{font-family:'Sora',sans-serif;font-weight:800;font-size:17px;color:var(--blue);margin-bottom:10px;}
 .prod-prix span{font-size:11px;font-weight:500;color:var(--muted);}
+.prod-lot,.ci-lot{font-size:12px;font-weight:700;color:#0B6B34;line-height:1.35;}
+.prod-lot{background:#EAF7EE;padding:5px 8px;border-radius:7px;margin-bottom:10px;}
+.ci-lot{margin-top:3px;}
+.accueil .hero-texte .hero-garanties{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;color:#fff;font-size:15px;font-weight:600;}
 .prod-add{padding:11px;border:none;border-radius:11px;background:var(--orange);color:#fff;font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;transition:background .15s;box-shadow:0 3px 10px rgba(245,135,31,.3);}
 .prod-add:active{background:var(--orange-dark);}
 .prod-share{margin-top:7px;padding:8px;border:1px solid var(--border);border-radius:10px;background:transparent;color:var(--blue);font-family:inherit;font-weight:600;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;}
@@ -593,6 +597,7 @@ body {background:#fff}
       <h1 id="titre-accueil">Le matériel médical, à portée de main.</h1>
       <p>Pour les particuliers, les étudiants et les professionnels de santé.</p>
       <a class="accueil-btn accueil-btn-principal bouton-catalogue" href="#catalogue-titre" onclick="ouvrirCatalogue()">Voir le catalogue <span aria-hidden="true">→</span></a>
+      <ul class="hero-garanties"><li>✓ Paiement à la livraison</li><li>✓ Livraison Bamako et régions</li></ul>
     </div>
     <img class="hero-mascotte" src="images/mascotte-smedicalis.webp" width="760" height="695" alt="" fetchpriority="high">
   </div>
@@ -702,7 +707,7 @@ body {background:#fff}
   <section class="bloc-service" aria-labelledby="livraison-titre">
     <div>
       <h2 id="livraison-titre">Livraison à <strong>Bamako</strong> et en région</h2>
-      <p>Indiquez votre quartier ou votre ville pour confirmer les frais.</p>
+      <p>Indiquez votre quartier ou votre ville pour confirmer les frais. Vous payez à la livraison.</p>
       <a href="https://sexpressmedical.com" target="_blank" rel="noopener">S Express Medical →</a>
     </div>
     <img class="livraison-photo" src="images/livraison-bamako.webp" width="640" height="480" alt="Illustration d’un livreur à moto à Bamako" loading="lazy" decoding="async">
@@ -771,7 +776,7 @@ body {background:#fff}
       <label for="cli-lieu">Lieu de livraison (optionnel)</label>
       <input type="text" id="cli-lieu" placeholder="Ex: Hamdallaye ACI 2000">
     </div>
-    <div class="note-info">💡 Les prix affichés sont indicatifs. Le montant final (remise sur volume, livraison) sera confirmé par Smedicalis.</div>
+    <div class="note-info"><strong>✓ Paiement à la livraison.</strong> Vous ne payez rien maintenant. Les prix sont indicatifs : Smedicalis confirme le montant final et les frais de livraison sur WhatsApp.</div>
     <button class="btn-wa" onclick="envoyerWhatsApp()">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
       Envoyer sur WhatsApp
@@ -782,7 +787,7 @@ body {background:#fff}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="produits.js?v=thermometre-tetine"></script>
+<script src="produits.js?v=prix-de-lot"></script>
 <script>
 // ═══ CONFIG ═══
 // Numéro WhatsApp Business de Smedicalis (format international sans +)
@@ -889,7 +894,13 @@ function dvMajQte(i,v){ dvLignes[i].qte=Math.max(1,parseInt(v)||1); dvAfficher()
 function dvMajPrix(i,v){ dvLignes[i].prix=parseInt(v)||0; dvLignes[i].statut='trouve'; dvAfficher(); }
 function dvSupp(i){ dvLignes.splice(i,1); dvAfficher(); }
 function dvVerifier(i){ dvLignes[i].statut='verifier'; dvAfficher(); }
-function dvTotal(){ return dvLignes.reduce((s,l)=>s+((l.prix||0)*l.qte),0); }
+// Prix de lot dans le devis, sauf si le prix unitaire a été modifié à la main
+function dvSousTotal(l){
+  const p = PRODUITS.find(x=>x.nom===l.nom);
+  return p && p.prix===l.prix ? sousTotal(p, l.qte) : (l.prix||0)*l.qte;
+}
+function dvLot(l){ return dvSousTotal(l)<(l.prix||0)*l.qte ? txtLot(PRODUITS.find(x=>x.nom===l.nom)) : ''; }
+function dvTotal(){ return dvLignes.reduce((s,l)=>s+dvSousTotal(l),0); }
 function dvVider(){ dvLignes=[]; document.getElementById('dv-texte').value=''; document.getElementById('dv-suggestions').innerHTML=''; dvAfficher(); showToast('Devis vidé'); }
 
 function dvAfficher(){
@@ -897,7 +908,7 @@ function dvAfficher(){
   const box = document.getElementById('dv-resultat');
   if(!dvLignes.length){ box.innerHTML=''; return; }
   let rows = dvLignes.map((l,i)=>{
-    const st = (l.prix||0)*l.qte;
+    const st = dvSousTotal(l), lot = dvLot(l);
     let badge='', prixCell='';
     if(l.statut==='trouve'){
       badge='<span style="background:#D4F5E2;color:#0B7A3E;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:700;">✓ trouvé</span>';
@@ -911,7 +922,7 @@ function dvAfficher(){
         <button onclick="dvVerifier(${i})" style="margin-top:3px;display:block;width:100%;font-size:10px;padding:3px;border:none;background:#FFE9C7;color:#B26A00;border-radius:5px;cursor:pointer;">à vérifier</button>`;
     }
     return `<tr style="border-bottom:1px solid #EEE;">
-      <td style="padding:8px 6px;font-size:13px;">${esc(l.nom)}${badge?'<br>'+badge:''}</td>
+      <td style="padding:8px 6px;font-size:13px;">${esc(l.nom)}${badge?'<br>'+badge:''}${lot?'<div class="ci-lot">'+lot+'</div>':''}</td>
       <td style="padding:8px 4px;text-align:center;"><input type="number" value="${l.qte}" min="1" onchange="dvMajQte(${i},this.value)" style="width:50px;padding:5px;border:1px solid #cfe0f0;border-radius:6px;font-size:13px;text-align:center;"></td>
       <td style="padding:8px 4px;text-align:right;">${prixCell}</td>
       <td style="padding:8px 4px;text-align:right;font-weight:700;font-size:13px;white-space:nowrap;">${fmt(st)}</td>
@@ -943,7 +954,7 @@ function dvAfficher(){
 function dvMsg(){
   let m = '🧾 *DEVIS SMEDICALIS*\n\n';
   dvLignes.forEach((l,i)=>{
-    const st = l.prix ? fmt(l.prix*l.qte)+' F' : '(prix à confirmer)';
+    const st = l.prix ? fmt(dvSousTotal(l))+' F'+(dvLot(l)?' ('+dvLot(l)+')':'') : '(prix à confirmer)';
     m += `${i+1}. ${l.nom}\n   ${l.qte} × ${l.prix?fmt(l.prix)+' F':'?'} = ${st}\n`;
   });
   m += `\n💰 *TOTAL : ${fmt(dvTotal())} F CFA*\n\n`;
@@ -955,7 +966,7 @@ function dvWhatsApp(){ if(!dvLignes.length){ showToast('Devis vide'); return; } 
 function dvPDF(){
   if(!dvLignes.length){ showToast('Devis vide'); return; }
   const date = new Date().toLocaleDateString('fr-FR');
-  let rows = dvLignes.map((l,i)=>`<tr><td>${i+1}</td><td>${esc(l.nom)}</td><td style="text-align:center;">${l.qte}</td><td style="text-align:right;">${l.prix?fmt(l.prix):'—'}</td><td style="text-align:right;">${l.prix?fmt(l.prix*l.qte):'—'}</td></tr>`).join('');
+  let rows = dvLignes.map((l,i)=>`<tr><td>${i+1}</td><td>${esc(l.nom)}${dvLot(l)?'<br><small>'+dvLot(l)+'</small>':''}</td><td style="text-align:center;">${l.qte}</td><td style="text-align:right;">${l.prix?fmt(l.prix):'—'}</td><td style="text-align:right;">${l.prix?fmt(dvSousTotal(l)):'—'}</td></tr>`).join('');
   const h = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Devis SMEDICALIS</title><style>
     body{font-family:Arial,sans-serif;padding:25px;color:#222;}
     .head{display:flex;justify-content:space-between;border-bottom:3px solid #1B4D89;padding-bottom:12px;margin-bottom:18px;}
@@ -1035,7 +1046,7 @@ const CAT_CHIP_ICONS = {
 // Les produits sans photo afficheront automatiquement l'icône de leur catégorie.
 
 // Le catalogue (produits, prix, photos) est dans le fichier produits.js, modifiable depuis la page admin.html
-const PRODUITS = Array.isArray(window.CATALOGUE) ? window.CATALOGUE.filter(p=>p && Number.isInteger(p.id) && p.nom && p.cat).map(p=>({...p, prix:Math.max(0,parseInt(p.prix)||0)})) : [];
+const PRODUITS = Array.isArray(window.CATALOGUE) ? window.CATALOGUE.filter(p=>p && Number.isInteger(p.id) && p.nom && p.cat).map(p=>({...p, prix:Math.max(0,parseInt(p.prix)||0), lotQte:parseInt(p.lotQte)||0, lotPrix:parseInt(p.lotPrix)||0})) : [];
 const CATS = ['Tous', ...[...new Set(PRODUITS.map(p=>p.cat))]];
 
 // ═══ PHOTOS DES PRODUITS ═══
@@ -1171,6 +1182,17 @@ const KIT_PAR_ID = new Map(KITS.map(k=>[k.id,k]));
 // Un article du panier est soit un produit (identifiant numérique), soit un kit ('kit-…')
 function article(cle){ return KIT_PAR_ID.get(String(cle)) || PROD_PAR_ID.get(Number(cle)) || null; }
 function cleJs(a){ return a.kit ? "'"+a.id+"'" : a.id; }
+// Prix de lot : chaque lot complet est au prix du lot, le reste au prix unitaire
+function aLot(a){ return !!a && a.lotQte>1 && a.lotPrix>0 && a.lotPrix<a.prix*a.lotQte; }
+function sousTotal(a, q){ return aLot(a) ? Math.floor(q/a.lotQte)*a.lotPrix + (q%a.lotQte)*a.prix : a.prix*q; }
+function txtLot(a){ return 'Lot de '+a.lotQte+' : '+fmt(a.lotPrix)+' F CFA'; }
+// Texte affiché dans le panier : lot appliqué, ou lot complet pas plus cher que les unités restantes
+function infoLot(a, q){
+  if(!aLot(a)) return '';
+  const reste = q%a.lotQte;
+  if(reste*a.prix>=a.lotPrix) return '💡 '+(a.lotQte-reste)+' de plus et le lot de '+a.lotQte+' revient à '+fmt(a.lotPrix)+' CFA';
+  return q>=a.lotQte ? '✓ Prix de lot appliqué' : txtLot(a);
+}
 function contenuKit(k){ return k.items.map(([id,q])=>(q>1?q+' × ':'')+PROD_PAR_ID.get(id).nom).join(', '); }
 function pct(r){ return '−'+Math.round(r*100)+'%'; }
 
@@ -1255,6 +1277,7 @@ function prodHtml(p){
       '<div class="prod-nom">'+esc(p.nom)+'</div>'+
       (p.desc?'<div class="prod-desc">'+esc(p.desc)+'</div>':'')+
       '<div class="prod-prix">'+fmt(p.prix)+' <span>F CFA</span></div>'+
+      (aLot(p)?'<div class="prod-lot">'+txtLot(p)+'</div>':'')+
       ctrlHtml(p)+
       '<button class="prod-share" onclick="shareProd('+p.id+')">↗ Partager</button>'+
     '</div>'+
@@ -1374,7 +1397,7 @@ function updateCartBar(){
   ajusterEspaceBas();
   const ids = Object.keys(cart);
   const nbArticles = ids.reduce((s,id)=>s+cart[id],0);
-  const total = ids.reduce((s,id)=>s + (article(id).prix * cart[id]),0);
+  const total = ids.reduce((s,id)=>s + sousTotal(article(id), cart[id]),0);
   document.getElementById('cart-count').textContent = nbArticles ? nbArticles+' article'+(nbArticles>1?'s':'') : 'Panier vide';
   document.getElementById('cart-total').textContent = fmt(total)+' CFA';
   document.getElementById('cart-btn').disabled = nbArticles===0;
@@ -1386,10 +1409,10 @@ function renderCartItems(){
   if(!ids.length){ c.innerHTML='<div style="text-align:center;color:var(--muted);padding:24px">Votre panier est vide</div>'; document.getElementById('sheet-total').textContent='0 CFA'; return; }
   let total=0;
   c.innerHTML = ids.map(id=>{
-    const p = article(id); const q=cart[id]; const sub=p.prix*q; total+=sub; const k=cleJs(p);
+    const p = article(id); const q=cart[id]; const sub=sousTotal(p,q); total+=sub; const k=cleJs(p); const lot=infoLot(p,q);
     return '<div class="cart-item">'+
       '<div class="ci-ico" style="'+teinteDe(p)+'">'+visuel(p)+'</div>'+
-      '<div class="ci-info"><div class="ci-nom">'+esc(p.nom)+'</div><div class="ci-prix">'+fmt(p.prix)+' CFA / '+(p.kit?'kit · '+p.items.length+' articles':'unité')+'</div></div>'+
+      '<div class="ci-info"><div class="ci-nom">'+esc(p.nom)+'</div><div class="ci-prix">'+fmt(p.prix)+' CFA / '+(p.kit?'kit · '+p.items.length+' articles':'unité')+'</div>'+(lot?'<div class="ci-lot">'+lot+'</div>':'')+'</div>'+
       '<div class="ci-qty"><button onclick="chgQty('+k+',-1)" aria-label="Retirer un">−</button><span class="v">'+q+'</span><button onclick="chgQty('+k+',1)" aria-label="Ajouter un">+</button></div>'+
       '<div class="ci-sub">'+fmt(sub)+'</div>'+
       '<button class="ci-del" onclick="supprimerArticle('+k+')" aria-label="Supprimer '+esc(p.nom)+'">×</button>'+
@@ -1416,8 +1439,9 @@ function envoyerWhatsApp(){
   if(lieu) msg += '📍 Livraison : '+lieu+'\n';
   msg += '\n*ARTICLES :*\n';
   ids.forEach((id,i)=>{
-    const p=article(id); const q=cart[id]; const sub=p.prix*q; total+=sub;
+    const p=article(id); const q=cart[id]; const sub=sousTotal(p,q); total+=sub;
     msg += (i+1)+'. '+(p.kit?'🎁 ':'')+p.nom+'\n   '+q+' x '+fmt(p.prix)+' = *'+fmt(sub)+' CFA*\n';
+    if(sub<p.prix*q) msg += '   (prix de lot appliqué — '+txtLot(p)+')\n';
     if(p.kit) msg += '   Contenu : '+contenuKit(p)+'\n   (prix kit '+pct(p.remise)+', au lieu de '+fmt(p.prixNormal)+' CFA)\n';
   });
   msg += '\n💰 *TOTAL ESTIMÉ : '+fmt(total)+' CFA*\n\n';
@@ -1530,7 +1554,7 @@ function ouvrirSelection(vue){
   }
 
   function montant(liste){
-    return liste.reduce((s,{produit,quantite})=>s+produit.prix*quantite,0);
+    return liste.reduce((s,{produit,quantite})=>s+sousTotal(produit,quantite),0);
   }
 
   function actualiser(){
