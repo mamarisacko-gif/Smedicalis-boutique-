@@ -528,6 +528,42 @@ body {background:#fff}
   @keyframes catalogue-trait {from{transform:scaleX(.15)}to{transform:scaleX(1)}}
 }
 
+/* Entrée par besoin (clients venus de TikTok et Facebook) */
+.besoins {margin:20px 0}
+.besoins-grille {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.besoin {display:flex;flex-direction:column;padding:0;overflow:hidden;border:1px solid #c8daed;border-radius:16px;background:#fff;color:#102746;font:inherit;text-align:left;cursor:pointer}
+.besoin img {display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-bottom:1px solid #e4edf1}
+.besoin-texte {display:grid;gap:3px;padding:11px 12px 13px}
+.besoin-texte strong {font-size:1.02rem;line-height:1.2}
+.besoin-texte span {font-size:.84rem;color:#4a5d70}
+.besoin-texte b {font-size:.9rem;color:#a94400}
+.besoin:focus-visible {outline:3px solid #b85600;outline-offset:3px}
+.accueil .besoin-liste {margin-top:12px;min-height:50px;background:#0f6b45;border-color:#0f6b45;color:#fff;font-size:1rem}
+.tensiometre-vedette .vedette-lot {background:transparent;color:#fff}
+.demander-photo {position:absolute;inset:auto 0 0;padding:9px 4px;min-height:40px;background:#102746;color:#fff;font-size:.76rem;font-weight:700;text-align:center;text-decoration:none}
+.prod-img:has(.demander-photo) {padding-bottom:40px}
+.kit-mosaique {position:absolute;inset:0;display:flex;background:#fff}
+.kit-mosaique img {position:static;flex:1 1 0;min-width:0;width:0;height:100%;object-fit:contain;padding:34px 3px 4px}
+.catalogue-fin .prod.kit .prod-img:has(.kit-mosaique) {height:150px}
+.ci-ico:has(.kit-mosaique) {position:relative;overflow:hidden}
+.ci-ico .kit-mosaique img {padding:2px}
+.ci-ico .kit-mosaique img:nth-child(n+2) {display:none}
+body.article-seul .catalogue-fin .grid {grid-template-columns:minmax(0,1fr);max-width:520px;margin-inline:auto}
+body.article-seul .prod-img {aspect-ratio:1/1}
+body.article-seul .prod-nom {font-size:1.25rem}
+body.article-seul .prod-prix {font-size:1.6rem}
+body.article-seul .catalogue-fin .prod-add {min-height:52px;font-size:1.05rem}
+body.article-seul .count-bar {display:none}
+.voir-tout {width:100%;min-height:48px}
+@media(min-width:760px){.besoins-grille {grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(max-width:599px){
+  .accueil .hero-smedicalis {grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+  .hero-texte {padding:22px 0 22px 18px}
+  .accueil .hero-texte h1 {font-size:clamp(25px,7.2vw,40px)}
+  .accueil .hero-texte p {font-size:15px;margin-bottom:16px}
+  .hero-mascotte {width:150%;max-width:none;margin-left:-38%}
+}
+
 /* Catalogue, panier et services */
 .catalogue-fin {
   width:min(100% - 2 * var(--gut),1320px);margin:32px auto;
@@ -596,6 +632,36 @@ body {background:#fff}
     </div>
     <img class="hero-mascotte" src="images/mascotte-smedicalis.webp" width="760" height="695" alt="" fetchpriority="high">
   </div>
+  <section class="besoins" aria-labelledby="besoins-titre">
+    <h2 class="titre-section" id="besoins-titre">De quoi avez-vous besoin ?</h2>
+    <div class="besoins-grille">
+      <button class="besoin" type="button" onclick="ouvrirSelection('sagefemme')">
+        <img src="images/produit-12-1794295789934.jpg" alt="" decoding="async">
+        <span class="besoin-texte"><strong>J’ouvre mon cabinet</strong><span>Kits sage-femme</span><b data-des="sagefemme"></b></span>
+      </button>
+      <button class="besoin" type="button" onclick="ouvrirSelection('etu')">
+        <img src="images/produit-41-1794522423006.jpg" alt="" decoding="async">
+        <span class="besoin-texte"><strong>Je suis en stage</strong><span>Kits étudiants</span><b data-des="etudiant"></b></span>
+      </button>
+      <button class="besoin" type="button" onclick="ouvrirSelection('Diagnostic &amp; Instruments')">
+        <img src="images/tensiometre-electronique.webp" alt="" decoding="async">
+        <span class="besoin-texte"><strong>Tension et examen</strong><span>Tensiomètres, stéthoscopes</span><b data-article="186">Tensiomètre</b></span>
+      </button>
+      <button class="besoin" type="button" onclick="ouvrirSelection('Mobilier médical')">
+        <img src="images/lit-hospitalisation-local.webp" alt="" decoding="async">
+        <span class="besoin-texte"><strong>Lits et mobilier</strong><span>Lits, tables, marchepieds</span><b data-article="131">Lit</b></span>
+      </button>
+      <button class="besoin" type="button" onclick="ouvrirSelection('labo')">
+        <img src="images/produit-23-1794296528846.jpg" alt="" decoding="async">
+        <span class="besoin-texte"><strong>Laboratoire</strong><span>Tests et réactifs</span><b data-des="Tests &amp; Réactifs labo"></b></span>
+      </button>
+      <button class="besoin" type="button" onclick="ouvrirSelection('Consommables')">
+        <img src="images/gants-steriles.jpg" alt="" decoding="async">
+        <span class="besoin-texte"><strong>Je me réapprovisionne</strong><span>Gants, seringues, fils</span><b data-des="Consommables"></b></span>
+      </button>
+    </div>
+    <a class="accueil-btn besoin-liste" href="https://wa.me/22394432150?text=Bonjour%20S%20Medicalis%2C%20voici%20ma%20liste%20de%20mat%C3%A9riel%20%3A%20" target="_blank" rel="noopener">Envoyer ma liste sur WhatsApp</a>
+  </section>
   <section class="tensiometre-vedette" aria-labelledby="tensiometre-titre">
     <img src="images/tensiometre-electronique.webp" width="640" height="640" alt="Tensiomètre électronique blanc à bouton orange et son emballage" decoding="async">
     <div>
@@ -606,25 +672,10 @@ body {background:#fff}
       <p><strong>Offre grossistes</strong> · 10 appareils pour <strong>75 000 F CFA</strong></p>
       <div class="vedette-actions">
         <button type="button" class="accueil-btn vedette-panier" onclick="chgQty(187, 1)">Ajouter au panier</button>
-        <a class="accueil-btn" href="https://wa.me/22394432150?text=Bonjour%20S%20Medicalis%2C%20je%20souhaite%20commander%20le%20lot%20grossiste%20de%2010%20tensiom%C3%A8tres%20%C3%A9lectroniques%20%C3%A0%2075%20000%20F%20CFA." target="_blank" rel="noopener">Commander le lot sur WhatsApp</a>
+        <a class="accueil-btn vedette-lot" href="https://wa.me/22394432150?text=Bonjour%20S%20Medicalis%2C%20je%20souhaite%20commander%20le%20lot%20grossiste%20de%2010%20tensiom%C3%A8tres%20%C3%A9lectroniques%20%C3%A0%2075%20000%20F%20CFA." target="_blank" rel="noopener">Commander le lot sur WhatsApp</a>
       </div>
     </div>
   </section>
-  <h2 class="titre-section selection-titre"><strong>Catalogue</strong> par besoin</h2>
-  <div class="accueil-besoins">
-    <a class="accueil-carte" href="#projet-cabinet" onclick="document.getElementById('projet-cabinet').open=true">
-      <img src="images/doppler-foetal.jpg" alt="" decoding="async">
-      <span>Cabinet <b aria-hidden="true">→</b></span>
-    </a>
-    <button class="accueil-carte" type="button" onclick="ouvrirSelection('etu')">
-      <img src="images/stethoscope.jpg" alt="" decoding="async">
-      <span>Stages <b aria-hidden="true">→</b></span>
-    </button>
-    <button class="accueil-carte" type="button" onclick="ouvrirSelection('labo')">
-      <img src="images/centrifugeuse.jpg" alt="" decoding="async">
-      <span>Laboratoire <b aria-hidden="true">→</b></span>
-    </button>
-  </div>
   <section class="mise-en-avant" aria-labelledby="equipement-titre">
     <div>
       <h2 id="equipement-titre">Équipez votre <strong>cabinet</strong></h2>
@@ -1098,6 +1149,10 @@ function svgIc(nom){ return '<svg class="ic" aria-hidden="true"><use href="#i-'+
 // Illustration, recouverte par la photo si elle existe (si la photo ne charge pas, l'illustration reste visible)
 function visuel(a){
   const ph = a.photo || PHOTOS[a.id];
+  if(a.kit && !ph){ // kit : photos réelles de ses articles
+    const l = a.items.map(([id])=>PROD_PAR_ID.get(id)).filter(p=>p.photo).slice(0,4);
+    if(l.length) return '<div class="kit-mosaique">'+l.map(p=>'<img src="'+esc(p.photo)+'" alt="'+esc(p.nom)+'" loading="lazy" onerror="this.remove()">').join('')+'</div>';
+  }
   return svgIc(iconeDe(a)) + (ph ? '<img src="'+esc(ph)+'" alt="'+esc(a.nom)+'" loading="lazy" onerror="this.remove()">' : '');
 }
 const PROD_PAR_ID = new Map(PRODUITS.map(p=>[p.id,p]));
@@ -1188,6 +1243,7 @@ let activeCat = 'Tous';
 let searchTerm = '';
 let sortMode = 'cat';
 let proFiltre = 'tous';
+let produitCible = null; // article ouvert par un lien direct (?p=…) : affiché seul, en grand
 let kitCible = null; // kit ouvert par un lien direct (?kit=…) : affiché seul, prêt à commander
 
 function fmt(n){ return (n||0).toLocaleString('fr-FR'); }
@@ -1199,10 +1255,10 @@ function renderCats(){
     chip(V_ETU, '🎓', 'kit-chip') + chip(V_PRO, '👩‍⚕️', 'kit-chip pro') +
     CATS.slice(1).map(c=>chip(c, CAT_CHIP_ICONS[c]||'📦')).join('');
 }
-function setCat(c){ kitCible=null; document.body.classList.remove('arrivee-kit'); activeCat=c; renderCats(); renderGrid(); document.getElementById('cats').scrollIntoView({block:'start'}); }
+function setCat(c){ kitCible=null; produitCible=null; document.body.classList.remove('arrivee-kit'); activeCat=c; renderCats(); renderGrid(); document.getElementById('cats').scrollIntoView({block:'start'}); }
 // Ouvre directement une vue kits (depuis les bannières ou un lien partagé)
 function voirKits(vue, pub){
-  kitCible = null; document.body.classList.remove('arrivee-kit');
+  kitCible = null; produitCible = null; document.body.classList.remove('arrivee-kit');
   activeCat = vue==='etu' ? V_ETU : V_PRO;
   proFiltre = pub && PUBLICS[pub] && pub!=='etudiant' ? pub : 'tous';
   renderCats(); renderGrid();
@@ -1225,7 +1281,7 @@ function filtered(){
   if(sortMode==='prix-asc') list.sort((a,b)=>a.prix-b.prix);
   else if(sortMode==='prix-desc') list.sort((a,b)=>b.prix-a.prix);
   else if(sortMode==='nom') list.sort((a,b)=>a.nom.localeCompare(b.nom,'fr',{sensitivity:'base'}));
-  else list.sort((a,b)=>CATS.indexOf(a.cat)-CATS.indexOf(b.cat)); // tri stable : regroupe par catégorie
+  else list.sort((a,b)=>CATS.indexOf(a.cat)-CATS.indexOf(b.cat) || !a.photo-!b.photo); // par catégorie, articles avec photo d'abord
   return list;
 }
 
@@ -1248,9 +1304,14 @@ function ctrlHtml(a){
     ? '<div class="qty-ctrl"><button onclick="chgQty('+k+',-1)" aria-label="Retirer un">−</button><span class="qv">'+q+'</span><button onclick="chgQty('+k+',1)" aria-label="Ajouter un">+</button></div>'
     : '<button class="prod-add" onclick="chgQty('+k+',1)">+ Ajouter'+(a.kit?' le kit':'')+'</button>';
 }
+// Article sans photo : le client la demande sur WhatsApp
+function lienPhoto(p){
+  return '<a class="demander-photo" target="_blank" rel="noopener" href="https://wa.me/'+WA_NUMBER+'?text='+
+    encodeURIComponent('Bonjour SMEDICALIS, pouvez-vous m\'envoyer la photo de : '+p.nom+' ('+fmt(p.prix)+' F CFA) ?')+'">Demander la photo</a>';
+}
 function prodHtml(p){
   return '<div class="prod '+(cart[p.id]?'in-cart':'')+'">'+
-    '<div class="prod-img" style="'+teinteDe(p)+'">'+visuel(p)+'</div>'+
+    '<div class="prod-img" style="'+teinteDe(p)+'">'+visuel(p)+(p.photo?'':lienPhoto(p))+'</div>'+
     '<div class="prod-body">'+
       '<div class="prod-nom">'+esc(p.nom)+'</div>'+
       (p.desc?'<div class="prod-desc">'+esc(p.desc)+'</div>':'')+
@@ -1315,7 +1376,10 @@ function renderGrid(){
   else if(activeCat===V_ETU) kits = KITS.filter(k=>k.public==='etudiant' && okQ(k));
   else if(activeCat===V_PRO) kits = KITS.filter(k=>k.public!=='etudiant' && (proFiltre==='tous'||k.public===proFiltre) && okQ(k));
   else if(activeCat==='Tous' && mots.length) kits = KITS.filter(okQ); // la recherche générale trouve aussi les kits
-  const list = vueKit ? [] : filtered();
+  const seul = produitCible && activeCat==='Tous';
+  if(seul) kits = [];
+  const list = vueKit ? [] : seul ? [produitCible] : filtered();
+  document.body.classList.toggle('article-seul', !!seul);
   const txt = [];
   if(list.length || !kits.length) txt.push(list.length+' produit'+(list.length>1?'s':''));
   if(kits.length) txt.push(kits.length+' kit'+(kits.length>1?'s':''));
@@ -1323,9 +1387,10 @@ function renderGrid(){
   document.getElementById('sort-sel').style.visibility = vueKit ? 'hidden' : '';
   const g = document.getElementById('grid');
   let html = vueKit ? introKitsHtml() : '';
+  const suite = seul ? '<button class="accueil-btn voir-tout" onclick="ouvrirCatalogue()">Voir tout le catalogue</button>' : '';
   if(!list.length && !kits.length) html += emptyHtml();
   if(kitCible && kits[0]===kitCible) g.innerHTML = kitHtml(kitCible) + html; // lien direct : le kit d'abord
-  else g.innerHTML = html + kits.map(kitHtml).join('') + list.map(prodHtml).join('');
+  else g.innerHTML = html + kits.map(kitHtml).join('') + list.map(prodHtml).join('') + suite;
 }
 
 function chgQty(id, delta){
@@ -1414,6 +1479,7 @@ function envoyerWhatsApp(){
   let msg = '🩺 *COMMANDE MATÉRIEL — SMEDICALIS*\n\n';
   msg += '👤 Client : '+nom+'\n📞 Tél : '+tel+'\n';
   if(lieu) msg += '📍 Livraison : '+lieu+'\n';
+  if(source) msg += '📲 Vient de : '+source+'\n';
   msg += '\n*ARTICLES :*\n';
   ids.forEach((id,i)=>{
     const p=article(id); const q=cart[id]; const sub=p.prix*q; total+=sub;
@@ -1442,7 +1508,7 @@ function normaliserRecherche(v){
     .replace(/\bappareil (?:de|pour la) tension\b/g,'tensiometre')
     .replace(/\blit d hopital\b/g,'lit hospitalisation');
 }
-function onSearch(v){ document.getElementById('search').value=v; searchTerm=normaliserRecherche(v); renderGrid(); }
+function onSearch(v){ produitCible=null; document.getElementById('search').value=v; searchTerm=normaliserRecherche(v); renderGrid(); }
 function clearSearch(){ onSearch(''); }
 
 // ─── Démarrage ───
@@ -1453,6 +1519,27 @@ document.querySelectorAll('.pc-etu').forEach(e=>{ e.textContent = pct(REMISE_ETU
   if(!c || typeof c!=='object') return;
   [['cli-nom','nom'],['cli-tel','tel'],['cli-lieu','lieu']].forEach(([id,k])=>{ if(typeof c[k]==='string') document.getElementById(id).value = c[k]; });
 })();
+
+// Provenance du client : smedicalis.com/?src=tiktok → rappelée dans ses messages WhatsApp
+const SOURCES = {tiktok:'TikTok', facebook:'Facebook', instagram:'Instagram'};
+const source = (()=>{ try{ return SOURCES[new URLSearchParams(location.search).get('src')] || ''; }catch(e){ return ''; } })();
+if(source) document.addEventListener('click', e=>{
+  const a = e.target.closest && e.target.closest('a[href^="https://wa.me/'+WA_NUMBER+'"]');
+  if(!a || a.dataset.source) return;
+  const u = new URL(a.href);
+  u.searchParams.set('text', '['+source+'] '+(u.searchParams.get('text')||'Bonjour S Medicalis, '));
+  a.href = u.toString().replace(/\+/g,'%20'); a.dataset.source = source;
+}, true);
+// Prix de départ affiché sur chaque carte « besoin »
+document.querySelectorAll('[data-des]').forEach(el=>{
+  const c = el.dataset.des, l = PUBLICS[c] ? KITS.filter(k=>k.public===c) : PRODUITS.filter(p=>p.cat===c);
+  if(l.length) el.textContent = 'Dès '+fmt(Math.min(...l.map(x=>x.prix)))+' F CFA';
+});
+
+document.querySelectorAll('[data-article]').forEach(el=>{
+  const p = PROD_PAR_ID.get(Number(el.dataset.article));
+  if(p) el.textContent += ' '+fmt(p.prix)+' F CFA'; else el.remove();
+});
 
 // Lien partagé "?p=12" → ouvre directement le produit ; "?q=tensio" → lance une recherche
 (function(){
@@ -1468,9 +1555,10 @@ document.querySelectorAll('.pc-etu').forEach(e=>{ e.textContent = pct(REMISE_ETU
   const p = prm.has('p') ? PROD_PAR_ID.get(Number(prm.get('p'))) : null;
   const q = p ? p.nom : (prm.get('q')||'').slice(0,80);
   if(!q) return;
+  produitCible = p;
   document.body.classList.add('arrivee-produit');
   const inp = document.getElementById('search');
-  inp.value = q; searchTerm = normaliserRecherche(q);
+  if(!p){ inp.value = q; searchTerm = normaliserRecherche(q); }
 })();
 
 // Touche Échap : ferme la fenêtre ouverte
@@ -1510,7 +1598,8 @@ function ouvrirSelection(vue){
   clearSearch();
   if(vue==='labo'){
     setCat('Tests & Réactifs labo');
-    document.getElementById('cats').scrollIntoView({block:'start'});
+  }else if(CATS.includes(vue)){
+    setCat(vue);
   }else{
     voirKits(vue==='etu'?'etu':'pro',vue==='sagefemme'?'sagefemme':undefined);
   }

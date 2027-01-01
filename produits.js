@@ -176,7 +176,7 @@ window.CATALOGUE = [
 {"id":176,"nom":"Potence à perfusion industrielle (pied à sérum)","prix":15000,"cat":"Mobilier médical","desc":"Pied à sérum industriel réglable sur roulettes"},
 {"id":177,"nom":"Toise bébé (table de mesure)","prix":17500,"cat":"Mobilier médical","desc":"Toise de mesure de la taille du nourrisson"},
 {"id":178,"nom":"Paravent médical","prix":55000,"cat":"Mobilier médical","desc":"Paravent de séparation pour salle de consultation"},
-{"id":179,"nom":"Marchepied 2 marches","prix":12500,"cat":"Mobilier médical","desc":"Marchepied médical 2 marches pour accès table d'examen"},
+{"id":179,"nom":"Marchepied 2 marches","prix":12500,"cat":"Mobilier médical","desc":"Marchepied médical 2 marches pour accès table d'examen","photo":"images/marchepied-2-marches.webp"},
 {"id":180,"nom":"Brancard","prix":50000,"cat":"Mobilier médical","desc":"Brancard de transport patient","photo":"images/brancard.jpg"},
 {"id":181,"nom":"Drap d'examen en rouleau de 100","prix":9000,"cat":"Consommables","desc":"Rouleau de 100 draps d'examen jetables"},
 {"id":182,"nom":"Bassin de lit","prix":9000,"cat":"Autres matériels","desc":"Bassin de lit pour patient alité"},
