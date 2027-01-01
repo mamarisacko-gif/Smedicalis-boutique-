@@ -293,7 +293,7 @@ ajouter({fichier:'boutique-bamako.html', titrePage:'Boutique de matériel médic
 <h1>Notre boutique de matériel médical à Bamako</h1>
 <h2>Où nous trouver</h2>
 <p>Torokorobougou, rue Dr Sacko, non loin du 2e pont. Écrivez-nous avant de venir, pour que l’article soit prêt.</p>
-<a class="bouton" href="${wa('Bonjour Smedicalis, je veux passer à la boutique pour : ')}">Écrire sur WhatsApp : 94 43 21 50</a>
+<a class="bouton" href="${wa('Bonjour Smedicalis, je veux passer à la boutique pour : ')}">WhatsApp : 94 43 21 50</a>
 <p><a href="tel:+${APPEL}">Appels : 91 12 48 92</a></p>
 <h2>Livraison</h2>
 <p>À Bamako, la livraison est faite par S Express Medical. Dans les régions, les colis partent par compagnie de transport. Donnez votre quartier ou votre ville sur WhatsApp : on vous confirme les frais avant l’envoi.</p>
