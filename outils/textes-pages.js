@@ -93,7 +93,6 @@ const CONSEILS = [
   [[11],'Le doppler s’utilise avec du gel échographique.'],
   [[167],'Il fonctionne sans pile ni courant.'],
   [[144,145,1],'Écrivez-nous avant l’achat : on confirme avec vous le modèle, les sondes et la livraison.'],
-  [[158],'Une seule table pour l’accouchement et l’examen gynécologique.'],
   [[66,55],'Le glucomètre Sinocare Angel (bleu) utilise les bandelettes Angel.'],
   [[67,54],'Le glucomètre Sinocare Accu-2 (rouge) utilise les bandelettes Accu-2.'],
   [[2,4],'L’appareil HemoCue 301 utilise les bandelettes HemoCue 301.'],

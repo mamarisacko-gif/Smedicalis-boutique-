@@ -21,6 +21,7 @@ p{margin:0 0 12px;max-width:66ch}
 .photo{background:#fff;border:1px solid #d6e3ec;border-radius:14px;overflow:hidden;align-self:start}
 .photo img{display:block;width:100%;max-height:380px;object-fit:contain}
 .photo .sans-photo{padding:54px 16px;margin:0;text-align:center}
+.vue .sans-photo{text-align:center}
 .sans-photo{color:#4d6178;font-size:.9rem}
 .legende{font-size:.85rem;color:#4d6178;margin:0;padding:8px 12px;border-top:1px solid #d6e3ec}
 .large{display:block;width:100%;background:#fff;border-radius:14px;margin-bottom:12px}
@@ -56,5 +57,6 @@ p{margin:0 0 12px;max-width:66ch}
 .pied p{max-width:952px;margin:0 auto 10px}
 .pied a{color:#ffc078;display:inline-block;padding:5px 0}
 :focus-visible{outline:3px solid #ff9b36;outline-offset:2px}
-@media(max-width:400px){.marque span{font-size:.95rem}.marque{gap:6px}.tete{padding:8px 8px 8px 12px}.tete nav a{font-size:.88rem;padding:12px 6px}}
+@media(max-width:400px){.tete{padding:8px 6px 8px 10px}.marque{gap:5px}.marque img{width:36px;height:36px}.marque span{font-size:.88rem}.tete nav a{font-size:.86rem;padding:13px 6px}}
+@media(max-width:345px){.marque span{display:none}}
 @media(min-width:720px){.article{grid-template-columns:1fr 1fr;gap:30px}}
