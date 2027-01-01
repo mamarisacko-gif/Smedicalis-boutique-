@@ -56,4 +56,5 @@ p{margin:0 0 12px;max-width:66ch}
 .pied p{max-width:952px;margin:0 auto 10px}
 .pied a{color:#ffc078;display:inline-block;padding:5px 0}
 :focus-visible{outline:3px solid #ff9b36;outline-offset:2px}
+@media(max-width:400px){.marque span{font-size:.95rem}.marque{gap:6px}.tete{padding:8px 8px 8px 12px}.tete nav a{font-size:.88rem;padding:12px 6px}}
 @media(min-width:720px){.article{grid-template-columns:1fr 1fr;gap:30px}}
