@@ -4,7 +4,7 @@
 // Ne modifie jamais produits.js, index.html ni admin.html.
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
-const {TITRES, MARQUES, DOUBLES, FAMILLES, CONSEILS, CATEGORIES, KITS_PAGES} = require('./textes-pages.js');
+const {LEGENDES, TITRES, MARQUES, DOUBLES, FAMILLES, CONSEILS, CATEGORIES, KITS_PAGES} = require('./textes-pages.js');
 
 const RACINE = path.join(__dirname, '..');
 const SITE = 'https://smedicalis.com/';
@@ -169,7 +169,7 @@ for(const p of PRODUITS){
       {offers:{'@type':'Offer', url:SITE + fichier, priceCurrency:'XOF', price:p.prix, seller:{'@type':'Organization', name:'Smedicalis'}}}), filDonnees(etapes)],
     corps: r => `${fil(r, [rayon, [nom]])}
 <article class="article" data-article="${p.id}">
-<div class="photo">${f ? '<img src="' + r + rel(f) + '" alt="' + esc(nom + (illu ? ' (photo d’illustration)' : '')) + '"' + dim(f) + ' fetchpriority="high">' + (illu ? '<p class="legende">Photo d’illustration. Demandez la photo du modèle vendu.</p>' : '') + (vueFace(f) ? '<img src="' + r + vueFace(f) + '" alt="' + esc(nom + ', vu de face') + '"' + dim(vueFace(f)) + ' loading="lazy">' : '')
+<div class="photo">${f ? '<img src="' + r + rel(f) + '" alt="' + esc(nom + (illu ? ' (photo d’illustration)' : '')) + '"' + dim(f) + ' fetchpriority="high">' + (illu ? '<p class="legende">Photo d’illustration. Demandez la photo du modèle vendu.</p>' : '') + (LEGENDES[p.id] ? '<p class="legende">' + esc(LEGENDES[p.id]) + '</p>' : '') + (vueFace(f) ? '<img src="' + r + vueFace(f) + '" alt="' + esc(nom + ', vu de face') + '"' + dim(vueFace(f)) + ' loading="lazy">' : '')
       : '<p class="sans-photo">Photo sur demande</p>'}</div>
 <div class="infos">
 <h1>${esc(nom)}</h1>

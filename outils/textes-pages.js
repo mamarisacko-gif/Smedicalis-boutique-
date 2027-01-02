@@ -120,4 +120,8 @@ const KITS_PAGES = {
   'kit-cli-hospitalisation':'kit-chambre-hospitalisation', 'kit-cli-labo':'kit-mini-laboratoire'
 };
 
-module.exports = {TITRES, MARQUES, DOUBLES, FAMILLES, CONSEILS, CATEGORIES, KITS_PAGES};
+// Légende sous la photo quand elle montre plus que l'article vendu (id → texte)
+const TAILLES = 'La photo montre les différentes tailles. Celle de cet article est dans son nom.';
+const LEGENDES = {148: TAILLES, 149: TAILLES, 150: TAILLES};
+
+module.exports = {LEGENDES, TITRES, MARQUES, DOUBLES, FAMILLES, CONSEILS, CATEGORIES, KITS_PAGES};
