@@ -127,6 +127,16 @@ code{background:var(--bg);padding:1px 5px;border-radius:5px;font-size:13px;}
       <label for="f-newcat">Nom de la nouvelle catégorie</label>
       <input type="text" id="f-newcat" maxlength="60">
     </div>
+    <div class="row">
+      <div>
+        <label for="f-lotqte">Lot : quantité</label>
+        <input type="number" id="f-lotqte" min="2" step="1" inputmode="numeric" placeholder="Ex : 10">
+      </div>
+      <div>
+        <label for="f-lotprix">Prix du lot complet (CFA)</label>
+        <input type="number" id="f-lotprix" min="1" step="1" inputmode="numeric" placeholder="Ex : 75000">
+      </div>
+    </div>
     <label for="f-desc">Description</label>
     <textarea id="f-desc" maxlength="300"></textarea>
     <label for="f-photo">Photo</label>
@@ -257,6 +267,7 @@ function ouvrir(p){
   $('f-titre').textContent = p ? 'Modifier le produit' : 'Nouveau produit';
   $('f-nom').value = p ? p.nom : '';
   $('f-prix').value = p ? p.prix : '';
+  $('f-lotqte').value = p && p.lotQte || ''; $('f-lotprix').value = p && p.lotPrix || '';
   $('f-desc').value = p ? (p.desc || '') : '';
   $('f-cat').innerHTML = categories().map(c => '<option>' + esc(c) + '</option>').join('') + '<option value="' + NOUVELLE_CAT + '">+ Nouvelle catégorie…</option>';
   $('f-cat').value = p ? p.cat : ($('fcat').value || categories()[0] || NOUVELLE_CAT);
@@ -289,6 +300,11 @@ async function validerFiche(ev){
   if(!nom){ $('f-nom').focus(); return; }
   if(!(prix >= 0)){ $('f-prix').focus(); return; }
   if(!cat){ $('f-newcat').focus(); return; }
+  const lotQte = parseInt($('f-lotqte').value, 10) || 0, lotPrix = parseInt($('f-lotprix').value, 10) || 0;
+  if((lotQte || lotPrix) && !(lotQte > 1 && lotPrix > 0 && lotPrix < prix * lotQte)){
+    alert('Lot : indiquez la quantité (2 ou plus) et un prix de lot inférieur au prix à l\'unité × quantité. Sinon, videz les deux cases.');
+    $('f-lotqte').focus(); return;
+  }
   $('f-ok').disabled = true; $('f-suppr').disabled = true;
   try{
     const id = enCours ? enCours.id : produits.reduce((m, p) => Math.max(m, p.id), -1) + 1;
@@ -302,6 +318,7 @@ async function validerFiche(ev){
     const fiche = {id, nom, prix, cat};
     if(desc) fiche.desc = desc;
     if(photo) fiche.photo = photo;
+    if(lotQte){ fiche.lotQte = lotQte; fiche.lotPrix = lotPrix; }
     statut('info', 'Enregistrement…');
     const liste = enCours ? produits.map(p => p.id === id ? fiche : p) : produits.concat([fiche]);
     await enregistrerCatalogue(liste, (enCours ? 'Modifie' : 'Ajoute') + ' le produit : ' + nom);

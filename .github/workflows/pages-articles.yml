@@ -1,0 +1,34 @@
+# Refait les pages articles, rayons et kits quand le catalogue change (page Gestion ou modification directe),
+# pour que les prix lus par Google restent ceux de produits.js.
+name: Pages articles
+on:
+  push:
+    branches: [main]
+    paths: [produits.js, index.html, credits.html, 'outils/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: pages-articles
+jobs:
+  fabriquer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fabriquer les pages et les enregistrer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node outils/generer-pages.js
+          git add -A produit materiel kits adresses.js sitemap.xml robots.txt catalogue.html kits.html boutique-bamako.html 404.html
+          if git diff --cached --quiet; then echo "Pages déjà à jour"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Met à jour les pages articles d'après le catalogue"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # Un envoi fait par ce robot ne relance pas GitHub Pages : on le demande
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
