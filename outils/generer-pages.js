@@ -56,6 +56,8 @@ function taille(f){ // largeur et hauteur d'une photo, pour que la page ne saute
   return null;
 }
 const dim = f => { const t = taille(f); return t ? ' width="' + t[0] + '" height="' + t[1] + '"' : ''; };
+// Deuxième vue facultative : images/nom-face.jpg à côté de images/nom.jpg
+const vueFace = f => { const g = f.replace(/\.\w+$/, '-face.jpg'); return f && fs.existsSync(path.join(RACINE, g)) ? g : ''; };
 const photo = p => p.photo && fs.existsSync(path.join(RACINE, p.photo)) ? p.photo : '';
 const rel = f => f.split('/').map(encodeURIComponent).join('/');
 // Image d'aperçu WhatsApp et Facebook : toujours en jpg ou png
@@ -167,7 +169,7 @@ for(const p of PRODUITS){
       {offers:{'@type':'Offer', url:SITE + fichier, priceCurrency:'XOF', price:p.prix, seller:{'@type':'Organization', name:'Smedicalis'}}}), filDonnees(etapes)],
     corps: r => `${fil(r, [rayon, [nom]])}
 <article class="article" data-article="${p.id}">
-<div class="photo">${f ? '<img src="' + r + rel(f) + '" alt="' + esc(nom + (illu ? ' (photo d’illustration)' : '')) + '"' + dim(f) + ' fetchpriority="high">' + (illu ? '<p class="legende">Photo d’illustration. Demandez la photo du modèle vendu.</p>' : '')
+<div class="photo">${f ? '<img src="' + r + rel(f) + '" alt="' + esc(nom + (illu ? ' (photo d’illustration)' : '')) + '"' + dim(f) + ' fetchpriority="high">' + (illu ? '<p class="legende">Photo d’illustration. Demandez la photo du modèle vendu.</p>' : '') + (vueFace(f) ? '<img src="' + r + vueFace(f) + '" alt="' + esc(nom + ', vu de face') + '"' + dim(vueFace(f)) + ' loading="lazy">' : '')
       : '<p class="sans-photo">Photo sur demande</p>'}</div>
 <div class="infos">
 <h1>${esc(nom)}</h1>
