@@ -134,7 +134,7 @@ window.CATALOGUE = [
 {"id":134,"nom":"Poubelle 30L","prix":5000,"cat":"Mobilier médical","desc":"Poubelle médicale 30 litres avec pédale"},
 {"id":135,"nom":"Table d'accouchement Industrielle","prix":175000,"cat":"Mobilier médical","desc":"Table gynécologique accouchement inox","photo":"images/table-accouchement-industrielle.jpg"},
 {"id":136,"nom":"Table de consultation","prix":85000,"cat":"Mobilier médical","desc":"Table de consultation médicale standard"},
-{"id":137,"nom":"Table de consultation industrielle","prix":150000,"cat":"Mobilier médical","desc":"Table de consultation médicale inox industrielle"},
+{"id":137,"nom":"Table de consultation industrielle","prix":145000,"cat":"Mobilier médical","desc":"Table de consultation médicale inox industrielle","photo":"images/table-consultation-industrielle.jpg"},
 {"id":138,"nom":"Table de soin Locale (pansement)","prix":85000,"cat":"Mobilier médical","desc":"Table de soin/pansement fabrication locale"},
 {"id":139,"nom":"Blouse blanche Simple","prix":5000,"cat":"Protection & Habillement","desc":"Blouse médicale blanche unisexe","photo":"images/blouse-blanche.jpg"},
 {"id":140,"nom":"Bonnet chirurgical","prix":3000,"cat":"Protection & Habillement","desc":"Bonnet chirurgical jetable","photo":"images/bonnet-chirurgical.jpg"},
