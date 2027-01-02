@@ -136,7 +136,7 @@ window.CATALOGUE = [
 {"id":136,"nom":"Table de consultation","prix":85000,"cat":"Mobilier médical","desc":"Table de consultation médicale standard"},
 {"id":137,"nom":"Table de consultation industrielle","prix":150000,"cat":"Mobilier médical","desc":"Table de consultation médicale inox industrielle"},
 {"id":138,"nom":"Table de soin Locale (pansement)","prix":85000,"cat":"Mobilier médical","desc":"Table de soin/pansement fabrication locale"},
-{"id":139,"nom":"Blouse blanche Simple","prix":4000,"cat":"Protection & Habillement","desc":"Blouse médicale blanche unisexe"},
+{"id":139,"nom":"Blouse blanche Simple","prix":5000,"cat":"Protection & Habillement","desc":"Blouse médicale blanche unisexe"},
 {"id":140,"nom":"Bonnet chirurgical","prix":3000,"cat":"Protection & Habillement","desc":"Bonnet chirurgical jetable","photo":"images/bonnet-chirurgical.jpg"},
 {"id":141,"nom":"Chaussure de bloc","prix":5000,"cat":"Protection & Habillement","desc":"Sabots de bloc chirurgical"},
 {"id":142,"nom":"Alcool 1L","prix":2000,"cat":"Autres matériels","desc":"Alcool éthylique 70° pour désinfection, 1L"},
@@ -185,5 +185,6 @@ window.CATALOGUE = [
 {"id":185,"nom":"Déambulateur","prix":17500,"cat":"Autres matériels","desc":"Déambulateur pliable pour aide à la marche","photo":"images/deambulateur.jpg"},
 {"id":187,"nom":"Tensiomètre électronique à brassard","prix":15000,"cat":"Diagnostic & Instruments","desc":"Tensiomètre automatique à brassard avec grand écran.","lotQte":10,"lotPrix":75000,"photo":"images/tensiometre-electronique.webp"},
 {"id":188,"nom":"Thermomètre à tétine","prix":3000,"cat":"Diagnostic & Instruments","desc":"Thermomètre numérique en forme de tétine.","lotQte":10,"lotPrix":15000,"photo":"images/thermometre-tetine.webp"},
-{"id":189,"nom":"Thermomètre à tétine — lot de 10","prix":15000,"cat":"Diagnostic & Instruments","desc":"Offre revendeurs. Le prix correspond au lot complet de 10 thermomètres à tétine.","photo":"images/thermometre-tetine.webp"}
+{"id":189,"nom":"Thermomètre à tétine — lot de 10","prix":15000,"cat":"Diagnostic & Instruments","desc":"Offre revendeurs. Le prix correspond au lot complet de 10 thermomètres à tétine.","photo":"images/thermometre-tetine.webp"},
+{"id":190,"nom":"Balance bébé manuelle 20 kg","prix":17500,"cat":"Mobilier médical","desc":"Pèse-bébé mécanique à aiguille, plateau blanc, jusqu'à 20 kg"}
 ];

@@ -65,7 +65,7 @@ const FAMILLES = [
      'La table 2 en 1 sert à l’accouchement et à l’examen gynécologique dans une seule salle.']},
   {slug:'lits-et-mobilier-medical', nom:'Lits et mobilier de salle', h1:'Lit d’hôpital et mobilier médical : les prix à Bamako', ids:[131,132,180,178,179,176,128,129,134,172],
    texte:['Lits d’hospitalisation, paravents, potences, chariots et marchepieds pour équiper une chambre ou une salle de soins.']},
-  {slug:'balances-et-pese-bebes', nom:'Balances, pèse-bébés et toises', h1:'Balance médicale et pèse-bébé : les prix à Bamako', ids:[162,163,164,161,160,133,122,124,123,177,159,168,169],
+  {slug:'balances-et-pese-bebes', nom:'Balances, pèse-bébés et toises', h1:'Balance médicale et pèse-bébé : les prix à Bamako', ids:[190,162,163,164,161,160,133,122,124,123,177,159,168,169],
    texte:['Pour peser la mère et le bébé et mesurer la taille : pèse-bébés, balances pour adultes, balance mère-enfant et toises.']},
   {slug:'glucometres-et-bandelettes', nom:'Glucomètres et bandelettes', h1:'Glucomètre et bandelettes : les prix à Bamako', ids:[66,67,77,55,54,53,102,18,110],
    texte:['Appareils de glycémie, bandelettes et lancettes.','Chaque glucomètre utilise ses propres bandelettes : Angel (bleu) avec Angel, Accu-2 (rouge) avec Accu-2.']},
