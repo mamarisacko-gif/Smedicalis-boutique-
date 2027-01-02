@@ -24,7 +24,7 @@ KITS.forEach(k => {
   k.items = k.items.filter(([id]) => PAR_ID.has(id));
   k.remise = k.public === 'etudiant' ? REMISE_ETUDIANT : REMISE_PRO;
   k.normal = k.items.reduce((s, [id, q]) => s + PAR_ID.get(id).prix * q, 0);
-  k.prix = k.fixe || Math.round(k.normal * (1 - k.remise) / 50) * 50; // même calcul que la boutique
+  k.prix = k.fixe || k.garde || Math.round(k.normal * (1 - k.remise) / 50) * 50; // même calcul que la boutique
 });
 // Photos venues de Wikimedia : elles montrent le type d'article, pas le modèle vendu
 const ILLUSTRATIONS = new Set([...lire('credits.html').matchAll(/<img src="(images\/[^"]+)"/g)].map(m => m[1]));

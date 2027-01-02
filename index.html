@@ -1223,16 +1223,18 @@ const REMISE_PRO = 0.05;
 // à partir des prix du catalogue : si un prix produit change, le prix du kit suit.
 const KITS = [
   // ─── Étudiants ───
-  {id:'kit-etu-essentiel', public:'etudiant', ico:'grad', nom:'Kit Étudiant Essentiel',
+  // `garde` = prix gardé par le Dr Sacko le 2 janv. 2027 (blouse à 5 000 F) ; le prix barré et l'économie restent calculés.
+  // Pour que le prix suive de nouveau le catalogue, retirez `garde`.
+  {id:'kit-etu-essentiel', public:'etudiant', ico:'grad', nom:'Kit Étudiant Essentiel', garde:12600,
    desc:'Le minimum pour commencer les stages : prise de tension, température et tenue.',
    items:[[41,1],[152,1],[139,1],[169,1]]},
-  {id:'kit-etu-infirmier', public:'etudiant', ico:'grad', nom:'Kit Étudiant Infirmier',
+  {id:'kit-etu-infirmier', public:'etudiant', ico:'grad', nom:'Kit Étudiant Infirmier', garde:23850,
    desc:'Pour les stages en soins infirmiers : constantes, glycémie et prélèvement.',
    items:[[41,1],[152,1],[36,1],[66,1],[99,1],[139,1]]},
-  {id:'kit-etu-sagefemme', public:'etudiant', ico:'grad', nom:'Kit Étudiant Sage-femme',
+  {id:'kit-etu-sagefemme', public:'etudiant', ico:'grad', nom:'Kit Étudiant Sage-femme', garde:15300,
    desc:'Pour les stages en maternité : suivi de grossesse et examen de la mère.',
    items:[[41,1],[167,1],[169,1],[152,1],[139,1]]},
-  {id:'kit-etu-medecine', public:'etudiant', ico:'grad', nom:'Kit Étudiant Médecine',
+  {id:'kit-etu-medecine', public:'etudiant', ico:'grad', nom:'Kit Étudiant Médecine', garde:27450,
    desc:'Examen clinique complet : cœur, tension, ORL, réflexes et saturation.',
    items:[[41,1],[34,1],[170,1],[36,1],[152,1],[139,1]]},
   // ─── Sage-femme ───
@@ -1284,7 +1286,8 @@ KITS.forEach(k=>{
   k.items = k.items.filter(([id])=>PROD_PAR_ID.has(id)); // ignore un produit retiré du catalogue
   k.remise = k.public==='etudiant' ? REMISE_ETUDIANT : REMISE_PRO;
   k.prixNormal = k.items.reduce((s,[id,q])=>s + PROD_PAR_ID.get(id).prix*q, 0);
-  k.prix = k.fixe || Math.round(k.prixNormal*(1-k.remise)/50)*50; // arrondi à 50 CFA
+  k.prix = k.fixe || k.garde || Math.round(k.prixNormal*(1-k.remise)/50)*50; // arrondi à 50 CFA
+  if(k.garde) k.remise = Math.floor((1-k.garde/k.prixNormal)*100+1e-6)/100; // remise réelle, arrondie vers le bas
   k._q = dvNorm('kit '+k.nom+' '+k.desc+' '+PUBLICS[k.public]+' '+contenuKit(k));
 });
 const KIT_PAR_ID = new Map(KITS.map(k=>[k.id,k]));
@@ -1305,6 +1308,7 @@ function infoLot(a, q){
 function nbKit(k){ return k.contenu ? k.contenu.reduce((s,[,l])=>s+l.length,0) : k.items.length; }
 function contenuKit(k){ return k.contenu ? k.contenu.map(([,l])=>l.join(', ')).join(', ') : k.items.map(([id,q])=>(q>1?q+' × ':'')+PROD_PAR_ID.get(id).nom).join(', '); }
 function pct(r){ return '−'+Math.round(r*100)+'%'; }
+function remiseEtu(){ const r=KITS.filter(k=>k.public==='etudiant').map(k=>k.remise), a=Math.min(...r), b=Math.max(...r); return a===b ? pct(a) : 'de '+pct(a)+' à '+pct(b); }
 
 // Panier conservé entre deux visites (on ignore les produits retirés du catalogue)
 let cart = {};
@@ -1440,7 +1444,7 @@ function commanderKit(id){
 function introKitsHtml(){
   if(kitCible) return '<div class="kit-intro kit-retour"><p>Offre réservée aux achats sur le site · Livraison Bamako et régions · Paiement à la livraison</p>'+
     '<button class="pro-chip" onclick="voirKits(\''+(kitCible.public==='etudiant'?'etu':'pro')+'\')">Voir tous les kits →</button></div>';
-  if(activeCat===V_ETU) return '<div class="kit-intro"><h2>🎓 Kits étudiants — '+pct(REMISE_ETUDIANT)+' à l\'achat sur le site</h2>'+
+  if(activeCat===V_ETU) return '<div class="kit-intro"><h2>🎓 Kits étudiants — '+remiseEtu()+' à l\'achat sur le site</h2>'+
     '<p>Des kits prêts pour vos stages en médecine, soins infirmiers ou maïeutique. La réduction est déjà appliquée : ajoutez le kit au panier et envoyez la commande sur WhatsApp.</p></div>';
   const prof = proFiltre==='tous' ? 'professionnel de santé' : PUBLICS[proFiltre].toLowerCase();
   const msg = 'Bonjour SMEDICALIS, je suis '+prof+' et je souhaite un devis sur mesure pour équiper '+(proFiltre==='structure'?'ma structure':'mon cabinet / ma clinique')+'.';

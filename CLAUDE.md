@@ -35,6 +35,7 @@ State is persisted in `localStorage` only through `lsGet`/`lsSet` (which tolerat
 - `.github/workflows/pages-articles.yml` runs the generator on `main` whenever `produits.js` or `index.html` changes (the owner edits prices in `admin.html`), commits the pages and asks GitHub Pages to publish.
 - `page.js` refreshes displayed prices from `produits.js`, shares the `smed_cart` cart with the shop (`index.html?panier=1` opens it) and keeps `?src=`. `pages.css` is the only stylesheet; system fonts only.
 - Structured data never claims stock, reviews or ratings. Photos listed in `credits.html` are labelled « Photo d'illustration ».
+- A kit with `garde` keeps that price even if its products change (the 4 student kits since the coat went to 5 000 F); the struck-through price, saving and percentage are still computed.
 - A kit with `fixe` (announced price) and `contenu` (text list) is not computed from the catalogue: `kit-demarrage`, 105 000 F.
 - Phone calls go to 91 12 48 92 (label « Appels »), WhatsApp to 94 43 21 50.
 
